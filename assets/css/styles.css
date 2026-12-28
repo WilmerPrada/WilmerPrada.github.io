@@ -19,7 +19,7 @@ body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var
 .btn-accent:hover,.btn-accent:focus{background:#dcbd82;border-color:#dcbd82;color:var(--navy)}
 .hero .btn-outline-light,.contact-section .btn-outline-light{border-radius:999px;padding:.8rem 1.5rem;font-weight:600}
 .portrait-wrap{display:inline-block;padding:12px;border:1px solid rgba(201,168,106,.65);border-radius:50%;background:rgba(255,255,255,.06);box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.portrait{width:min(320px,72vw);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block}
+.portrait{width:min(320px,72vw);max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:65% 30%;border-radius:50%;display:block}
 .hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;margin-top:1.6rem}
 .hero-badges span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.28rem .85rem;font-size:.88rem;color:#eef3fb;background:rgba(255,255,255,.06)}
 .section{padding:6.5rem 0}
