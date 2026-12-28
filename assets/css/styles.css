@@ -49,3 +49,38 @@ footer{background:#070d18;color:#9fb0c7;padding:1.6rem 0;font-size:.94rem}
 @media(max-width:991.98px){.hero{padding:8.5rem 0 5rem;text-align:center}.hero .lead{margin-inline:auto}.hero .d-flex{justify-content:center}.custom-nav .navbar-collapse{padding:1rem 0 .4rem}.lang-switch{margin-top:.6rem}}
 @media(max-width:575.98px){.section,.contact-section{padding:4.5rem 0}.hero h1{font-size:3.15rem}.btn-lg{width:100%}.skill-card,.project-card{padding:1.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skill-card,.project-card{transition:none}}
+
+
+/* Animaciones elegantes: aparición al hacer scroll, hover y retrato */
+html{overflow-x:hidden}
+.hero{overflow:hidden}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.hero-copy>*{animation:heroFadeUp .9s cubic-bezier(.22,1,.36,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.1s}.hero-copy>*:nth-child(3){animation-delay:.2s}.hero-copy>*:nth-child(4){animation-delay:.3s}.hero-copy>*:nth-child(5){animation-delay:.4s}
+.portrait-wrap{position:relative;transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .6s cubic-bezier(.22,1,.36,1);animation:heroFadeUp 1s .25s cubic-bezier(.22,1,.36,1) both}
+.portrait-wrap::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(201,168,106,.28);border-top-color:rgba(201,168,106,.95);border-right-color:rgba(201,168,106,.55);animation:portraitRing 14s linear infinite;pointer-events:none}
+.portrait-wrap::after{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.22),transparent 68%);animation:portraitGlow 5s ease-in-out infinite;pointer-events:none;z-index:-1}
+@keyframes portraitRing{to{transform:rotate(360deg)}}
+@keyframes portraitGlow{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes portraitFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.012)}}
+.portrait{animation:portraitFloat 6s ease-in-out infinite;transition:filter .5s ease;will-change:transform}
+.portrait-wrap:hover .portrait{filter:saturate(1.08) contrast(1.03)}
+.hero-badges span{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s ease,background-color .35s ease}
+.hero-badges span:hover{transform:translateY(-4px);border-color:rgba(201,168,106,.85);background:rgba(201,168,106,.14)}
+.skills-grid,.projects-grid{perspective:1200px}
+html.js-reveal .reveal{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .45s ease}
+html.js-reveal .reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.skill-card,.project-card,.stat{--tilt-x:0deg;--tilt-y:0deg;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .45s ease}
+html.js-reveal .skill-card.reveal.is-visible,html.js-reveal .project-card.reveal.is-visible,html.js-reveal .stat.reveal.is-visible{transform:translateY(0) scale(1)}
+.skill-card:hover,.project-card:hover{transform:translateY(-10px) scale(1.018) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));border-color:rgba(201,168,106,.75);box-shadow:0 30px 60px rgba(16,24,39,.17)}
+.stat:hover{transform:translateY(-6px)}
+.skill-card>i,.project-card>i{display:inline-block;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.skill-card:hover>i,.project-card:hover>i{transform:translateY(-4px) scale(1.12) rotate(-4deg)}
+.project-card .project-link{display:inline-block;transition:transform .35s ease,color .35s ease}
+.project-card:hover .project-link{transform:translateX(4px)}
+@media (max-width:767.98px){.portrait-wrap::before{inset:-9px}.portrait-wrap::after{inset:-20px}html.js-reveal .reveal{transform:translateY(22px) scale(.99)}html.js-reveal .reveal.is-visible{transform:translateY(0) scale(1)}.skill-card:hover,.project-card:hover{transform:translateY(-6px) scale(1.01)}}
+@media (hover:none){.skill-card:hover,.project-card:hover,.stat:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-copy>*,.portrait-wrap,.portrait,.portrait-wrap::before,.portrait-wrap::after{animation:none!important}html.js-reveal .reveal{opacity:1!important;transform:none!important;transition:none!important}.skill-card,.project-card,.stat,.hero-badges span{transition:none!important}}
+.portrait-wrap{animation-fill-mode:backwards}
+.project-icon{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.project-card:hover .project-icon{transform:translateY(-4px) scale(1.08) rotate(-4deg)}
