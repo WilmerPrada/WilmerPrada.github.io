@@ -101,3 +101,21 @@ html.js-reveal .skill-card.reveal.is-visible:hover,html.js-reveal .project-card.
 @keyframes portraitCircleFloat{0%,100%{transform:translate3d(var(--px,0px),var(--py,0px),0) rotate(-.6deg) scale(1)}50%{transform:translate3d(var(--px,0px),calc(var(--py,0px) + var(--float-y)),0) rotate(.7deg) scale(1.02)}}
 @media (max-width:767.98px){html.js-reveal .reveal{transform:translate3d(0,30px,0)}html.js-reveal .reveal-left{transform:translate3d(-30px,12px,0)}html.js-reveal .reveal-right{transform:translate3d(30px,12px,0)}html.js-reveal .reveal.is-visible{transform:translate3d(0,0,0)}.portrait-wrap{--float-y:-12px;animation-duration:4.4s}}
 @media (prefers-reduced-motion:reduce){html.js-reveal .reveal{opacity:1;transform:none;filter:none;transition:none}.portrait-wrap{animation:none}}
+
+
+/* Corrección móvil: sin desplazamiento lateral ni línea blanca a la derecha */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{position:relative}
+main,section,header,footer,.container,.row{max-width:100%}
+img,svg,video,canvas{max-width:100%}
+.section,.contact-section,footer{overflow-x:hidden}
+@supports (overflow:clip){.section,.contact-section,footer{overflow-x:clip}}
+@media (max-width:767.98px){
+  /* Las animaciones de entrada no deben empujar el contenido fuera de pantalla */
+  html.js-reveal .reveal-left,html.js-reveal .reveal-right{transform:translate3d(0,24px,0)}
+  html.js-reveal .reveal.is-visible{transform:translate3d(0,0,0)}
+  .portrait-wrap{max-width:calc(100vw - 3rem)}
+  .portrait-wrap::before{inset:-8px}
+  .portrait-wrap::after{inset:-14px}
+}
