@@ -107,7 +107,7 @@ html.js-reveal .skill-card.reveal.is-visible:hover,html.js-reveal .project-card.
 html,body{max-width:100%;overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
 body{position:relative}
-main,section,header,footer,.container,.row{max-width:100%}
+
 img,svg,video,canvas{max-width:100%}
 .section,.contact-section,footer{overflow-x:hidden}
 @supports (overflow:clip){.section,.contact-section,footer{overflow-x:clip}}
@@ -119,3 +119,4 @@ img,svg,video,canvas{max-width:100%}
   .portrait-wrap::before{inset:-8px}
   .portrait-wrap::after{inset:-14px}
 }
+main,section,header,footer{max-width:100%}
