@@ -21,7 +21,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px
 form{display:grid;gap:13px}label{font-weight:700;font-size:14px}input,select{width:100%;margin-top:6px;padding:11px;border:1px solid #cbd8d0;border-radius:10px;font:inherit;background:#fff}
 .pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:800}.pill.expense{background:#fff7ed;color:#c2410c}
 .danger{background:#fef2f2;color:#b91c1c;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font-weight:700}.muted{color:#68776e}
-footer{padding:26px 5vw;color:#68776e;border-top:1px solid #dfe7e1;line-height:1.6}
+.chart-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.chart-wrap svg{width:210px;height:210px;flex:none}.legend div{display:flex;justify-content:space-between;gap:18px;padding:4px 0}.sum-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #e7ede9}.sum-formula{color:#68776e;font-size:13px;line-height:1.6;word-break:break-word} footer{padding:26px 5vw;color:#68776e;border-top:1px solid #dfe7e1;line-height:1.6}
 </style>
 </head>
 <body>
@@ -43,7 +43,8 @@ footer{padding:26px 5vw;color:#68776e;border-top:1px solid #dfe7e1;line-height:1
     <div class="card"><div class="k" data-i18n="balance">Balance</div><div class="big" id="balance">—</div></div>
     <div class="card"><div class="k" data-i18n="rate">Savings rate</div><div class="big" id="rate">—</div><span class="muted" data-i18n="ofIncome">of your income</span></div>
   </section>
-  <section class="two">
+  <section class="two"><div class="card"><h2 data-i18n="chart">Expense chart</h2><div class="chart-wrap"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Expense chart"></svg><div><div class="k" data-i18n="totalExpenses">Total expenses</div><div class="big neg" id="chart-total">—</div><div class="legend" id="legend"></div></div></div></div><div class="card"><h2 data-i18n="totals">Totals</h2><div id="sumatoria"></div><p style="margin:18px 0 0"><button class="btn" id="reset2" type="button" data-i18n="reset">Reset demo</button></p></div></section>
+<section class="two">
     <div class="card"><h2 data-i18n="byCategory">Expenses by category</h2><div id="breakdown"></div></div>
     <div class="card"><h2 data-i18n="budgets">Budgets</h2><div id="budgets"></div></div>
   </section>
@@ -71,7 +72,7 @@ const I18N={
   h1:'Your money, made clear.',
   sub:'Interactive demo of <strong>CuentaClara</strong>, the expense accounting app by <strong>Wilmer Prada</strong> built with Python, Flask and SQLite. Add or delete transactions below — totals, category breakdown and budgets update instantly. Demo data is fictional and stays in your browser.',
   income:'Income',expenses:'Expenses',balance:'Balance',rate:'Savings rate',ofIncome:'of your income',
-  byCategory:'Expenses by category',budgets:'Budgets',transactions:'Transactions',reset:'Reset demo',
+  byCategory:'Expenses by category',chart:'Expense chart',totalExpenses:'Total expenses',totals:'Totals (sum)',sumIncome:'Σ Income',sumExpenses:'Σ Expenses',sumBalance:'Balance = Σ Income − Σ Expenses',txCount:'transactions',budgets:'Budgets',transactions:'Transactions',reset:'Reset demo',
   description:'Description',category:'Category',amount:'Amount',newTx:'New transaction',type:'Type',
   expense:'Expense',incomeOne:'Income',amountEur:'Amount (€)',add:'Add transaction',del:'Delete',
   placeholder:'E.g. Groceries',noExpenses:'No expenses yet.',noTx:'No transactions.',exceeded:'⚠ Budget exceeded by ',
@@ -80,7 +81,7 @@ const I18N={
   h1:'Tu dinero, claro.',
   sub:'Demo interactiva de <strong>CuentaClara</strong>, la app de contabilidad de gastos de <strong>Wilmer Prada</strong> construida con Python, Flask y SQLite. Añade o elimina movimientos abajo: los totales, el desglose por categoría y los presupuestos se actualizan al instante. Los datos son ficticios y se quedan en tu navegador.',
   income:'Ingresos',expenses:'Gastos',balance:'Balance',rate:'Tasa de ahorro',ofIncome:'de tus ingresos',
-  byCategory:'Gastos por categoría',budgets:'Presupuestos',transactions:'Movimientos',reset:'Reiniciar demo',
+  byCategory:'Gastos por categoría',chart:'Gráfica de gastos',totalExpenses:'Total de gastos',totals:'Sumatoria',sumIncome:'Σ Ingresos',sumExpenses:'Σ Gastos',sumBalance:'Balance = Σ Ingresos − Σ Gastos',txCount:'movimientos',budgets:'Presupuestos',transactions:'Movimientos',reset:'Reiniciar demo',
   description:'Concepto',category:'Categoría',amount:'Importe',newTx:'Nuevo movimiento',type:'Tipo',
   expense:'Gasto',incomeOne:'Ingreso',amountEur:'Importe (€)',add:'Añadir movimiento',del:'Eliminar',
   placeholder:'Ej.: Supermercado',noExpenses:'Sin gastos todavía.',noTx:'Sin movimientos.',exceeded:'⚠ Presupuesto superado en ',
@@ -124,7 +125,7 @@ function render(){
   const spent=byCat[c]||0,pct=Math.round(spent*100/limit);
   return `<div class="row"><span>${catName(c)}</span><strong>${eur(spent)} / ${eur(limit)}</strong></div><div class="bar" style="margin:7px 0 15px"><i style="width:${Math.min(pct,100)}%;background:${pct>100?'#dc2626':'#0f766e'}"></i></div>${pct>100?`<p class="neg">${t('exceeded')}${eur(spent-limit)}</p>`:''}`}).join('');
  document.getElementById('rows').innerHTML=items.map((x,i)=>`<tr><td><strong>${esc(conceptName(x.concept))}</strong></td><td><span class="pill ${x.kind}">${esc(catName(x.category))}</span></td><td class="${x.kind==='income'?'pos':'neg'}"><strong>${x.kind==='income'?'+':'−'}${eur(x.amount)}</strong></td><td><button class="danger" data-del="${i}" type="button">${t('del')}</button></td></tr>`).join('')||`<tr><td colspan="4" class="muted">${t('noTx')}</td></tr>`;
- document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{items.splice(+b.dataset.del,1);save();render()});
+ const entries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);const CIRC=2*Math.PI*80;let acc=0;document.getElementById('donut').innerHTML='<circle cx="100" cy="100" r="80" fill="none" stroke="#e8efeb" stroke-width="34"/>'+entries.map(([c,v])=>{const frac=expense?v/expense:0;const seg=`<circle cx="100" cy="100" r="80" fill="none" stroke="${COLORS[c]||'#0f766e'}" stroke-width="34" stroke-dasharray="${(frac*CIRC).toFixed(2)} ${CIRC.toFixed(2)}" stroke-dashoffset="${(-acc*CIRC).toFixed(2)}" transform="rotate(-90 100 100)"><title>${catName(c)}: ${eur(v)}</title></circle>`;acc+=frac;return seg}).join('')+`<text x="100" y="96" text-anchor="middle" font-size="15" fill="#68776e" font-weight="700">${t('expenses')}</text><text x="100" y="120" text-anchor="middle" font-size="20" fill="#17211b" font-weight="850">${eur(expense)}</text>`;document.getElementById('chart-total').textContent=eur(expense);document.getElementById('legend').innerHTML=entries.map(([c,v])=>`<div><span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${COLORS[c]||'#0f766e'}"></i> ${catName(c)}</span><strong>${eur(v)} · ${expense?Math.round(v*100/expense):0}%</strong></div>`).join('');const incItems=items.filter(x=>x.kind==='income'),expItems=items.filter(x=>x.kind==='expense');document.getElementById('sumatoria').innerHTML=`<div class="sum-row"><span>${t('sumIncome')} (${incItems.length} ${t('txCount')})</span><strong class="pos">${eur(income)}</strong></div><div class="sum-formula">${incItems.map(x=>eur(x.amount)).join(' + ')||'—'} = ${eur(income)}</div><div class="sum-row"><span>${t('sumExpenses')} (${expItems.length} ${t('txCount')})</span><strong class="neg">${eur(expense)}</strong></div><div class="sum-formula">${expItems.map(x=>eur(x.amount)).join(' + ')||'—'} = ${eur(expense)}</div><div class="sum-row"><span>${t('sumBalance')}</span><strong class="${balance>=0?'pos':'neg'}">${eur(balance)}</strong></div><div class="sum-formula">${eur(income)} − ${eur(expense)} = ${eur(balance)}</div>`;document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{items.splice(+b.dataset.del,1);save();render()});
 }
 const kindEl=document.getElementById('kind'),catEl=document.getElementById('category');
 function syncCats(){const cur=catEl.value;catEl.innerHTML=CATS[kindEl.value].map(c=>`<option value="${c}">${catName(c)}</option>`).join('');if(CATS[kindEl.value].includes(cur))catEl.value=cur}
@@ -146,7 +147,7 @@ document.getElementById('add').onsubmit=e=>{e.preventDefault();const f=new FormD
  if(!amount||amount<=0)return;
  items.unshift({concept:f.get('concept').trim(),category:f.get('category'),kind:f.get('kind'),amount});
  save();render();e.target.reset();syncCats()};
-document.getElementById('reset').onclick=()=>{items=structuredClone(SEED);save();render()};
+const resetDemo=()=>{items=structuredClone(SEED);save();render()};document.getElementById('reset').onclick=resetDemo;document.getElementById('reset2').onclick=resetDemo;
 setLang(lang);
 </script>
 </body>
