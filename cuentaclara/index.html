@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CuentaClara — Live Demo · Wilmer Prada</title>
-<meta name="description" content="Live demo of CuentaClara, an expense accounting app by Wilmer Prada built with Python, Flask and SQLite.">
+<title>CuentaClara — Live Demo</title>
+<meta name="description" content="Live demo of CuentaClara, a personal finance app built with Python, Flask and SQLite.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f3;color:#17211b}
 a{color:#0f766e;text-decoration:none;font-weight:650}header{background:#10231c;color:#fff;padding:18px 5vw;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
@@ -39,13 +39,13 @@ form{display:grid;gap:13px}label{font-weight:700;font-size:14px}input,select{wid
   <p class="sub" data-i18n-html="sub"></p>
   <section class="grid">
     <div class="card"><div class="k" data-i18n="income">Income</div><div class="big pos" id="income">—</div></div>
-    <div class="card"><div class="k" data-i18n="expenses">Expenses</div><div class="big neg" id="expense">—</div></div>
+    <div class="card"><div class="k" data-i18n="expenses">Outflows</div><div class="big neg" id="expense">—</div></div>
     <div class="card"><div class="k" data-i18n="balance">Balance</div><div class="big" id="balance">—</div></div>
     <div class="card"><div class="k" data-i18n="rate">Savings rate</div><div class="big" id="rate">—</div><span class="muted" data-i18n="ofIncome">of your income</span></div>
   </section>
-  <section class="two"><div class="card"><h2 data-i18n="chart">Expense chart</h2><div class="chart-wrap"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Expense chart"></svg><div><div class="k" data-i18n="totalExpenses">Total expenses</div><div class="big neg" id="chart-total">—</div><div class="legend" id="legend"></div></div></div></div><div class="card"><h2 data-i18n="totals">Totals</h2><div id="sumatoria"></div><p style="margin:18px 0 0"><button class="btn" id="reset2" type="button" data-i18n="reset">Reset demo</button></p></div></section>
+  <section class="two"><div class="card"><h2 data-i18n="chart">Spending chart</h2><div class="chart-wrap"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Spending chart"></svg><div><div class="k" data-i18n="totalExpenses">Total outflows</div><div class="big neg" id="chart-total">—</div><div class="legend" id="legend"></div></div></div></div><div class="card"><h2 data-i18n="totals">Totals</h2><div id="sumatoria"></div><p style="margin:18px 0 0"><button class="btn" id="reset2" type="button" data-i18n="reset">Reset demo</button></p></div></section>
 <section class="two">
-    <div class="card"><h2 data-i18n="byCategory">Expenses by category</h2><div id="breakdown"></div></div>
+    <div class="card"><h2 data-i18n="byCategory">Spending by category</h2><div id="breakdown"></div></div>
     <div class="card"><h2 data-i18n="budgets">Budgets</h2><div id="budgets"></div></div>
   </section>
   <section class="two">
@@ -57,7 +57,7 @@ form{display:grid;gap:13px}label{font-weight:700;font-size:14px}input,select{wid
       <h2 data-i18n="newTx">New transaction</h2>
       <form id="add">
         <label><span data-i18n="description">Description</span><input name="concept" id="concept" required maxlength="60"></label>
-        <label><span data-i18n="type">Type</span><select name="kind" id="kind"><option value="expense" data-i18n="expense">Expense</option><option value="income" data-i18n="incomeOne">Income</option></select></label>
+        <label><span data-i18n="type">Type</span><select name="kind" id="kind"><option value="expense" data-i18n="expense">Outflow</option><option value="income" data-i18n="incomeOne">Income</option></select></label>
         <label><span data-i18n="category">Category</span><select name="category" id="category"></select></label>
         <label><span data-i18n="amountEur">Amount (€)</span><input name="amount" required type="number" min="0.01" step="0.01" placeholder="24.90"></label>
         <button class="btn" data-i18n="add">Add transaction</button>
@@ -68,24 +68,24 @@ form{display:grid;gap:13px}label{font-weight:700;font-size:14px}input,select{wid
 <footer data-i18n-html="footer"></footer>
 <script>
 const I18N={
- en:{title:'CuentaClara — Live Demo · Wilmer Prada',badge:'LIVE DEMO',code:'View the Python code on GitHub →',
+ en:{title:'CuentaClara — Live Demo',badge:'LIVE DEMO',code:'View the Python code on GitHub →',
   h1:'Your money, made clear.',
-  sub:'Interactive demo of <strong>CuentaClara</strong>, the expense accounting app by <strong>Wilmer Prada</strong> built with Python, Flask and SQLite. Add or delete transactions below — totals, category breakdown and budgets update instantly. Demo data is fictional and stays in your browser.',
-  income:'Income',expenses:'Expenses',balance:'Balance',rate:'Savings rate',ofIncome:'of your income',
-  byCategory:'Expenses by category',chart:'Expense chart',totalExpenses:'Total expenses',totals:'Totals (sum)',sumIncome:'Σ Income',sumExpenses:'Σ Expenses',sumBalance:'Balance = Σ Income − Σ Expenses',txCount:'transactions',budgets:'Budgets',transactions:'Transactions',reset:'Reset demo',
+  sub:'Interactive demo of <strong>CuentaClara</strong>, the personal finance app built with Python, Flask and SQLite. Add or delete transactions below — totals, category breakdown and budgets update instantly. Demo data is fictional and stays in your browser.',
+  income:'Income',expenses:'Outflows',balance:'Balance',rate:'Savings rate',ofIncome:'of your income',
+  byCategory:'Spending by category',chart:'Spending chart',totalExpenses:'Total outflows',totals:'Totals (sum)',sumIncome:'Σ Income',sumExpenses:'Σ Outflows',sumBalance:'Balance = Σ Income − Σ Outflows',txCount:'transactions',budgets:'Budgets',transactions:'Transactions',reset:'Reset demo',
   description:'Description',category:'Category',amount:'Amount',newTx:'New transaction',type:'Type',
-  expense:'Expense',incomeOne:'Income',amountEur:'Amount (€)',add:'Add transaction',del:'Delete',
-  placeholder:'E.g. Groceries',noExpenses:'No expenses yet.',noTx:'No transactions.',exceeded:'⚠ Budget exceeded by ',
-  footer:'CuentaClara · An original project by <strong>Wilmer Prada</strong>, Python Developer in Madrid · Full app: Python · Flask · SQLite · pytest · GitHub Actions · <a href="/">Back to portfolio</a>'},
- es:{title:'CuentaClara — Demo en vivo · Wilmer Prada',badge:'DEMO EN VIVO',code:'Ver el código Python en GitHub →',
+  expense:'Outflow',incomeOne:'Income',amountEur:'Amount (€)',add:'Add transaction',del:'Delete',
+  placeholder:'E.g. Groceries',noExpenses:'No outflows yet.',noTx:'No transactions.',exceeded:'⚠ Budget exceeded by ',
+  footer:'CuentaClara · Full app: Python · Flask · SQLite · pytest · GitHub Actions · <a href="/">Back to portfolio</a>'},
+ es:{title:'CuentaClara — Demo en vivo',badge:'DEMO EN VIVO',code:'Ver el código Python en GitHub →',
   h1:'Tu dinero, claro.',
-  sub:'Demo interactiva de <strong>CuentaClara</strong>, la app de contabilidad de gastos de <strong>Wilmer Prada</strong> construida con Python, Flask y SQLite. Añade o elimina movimientos abajo: los totales, el desglose por categoría y los presupuestos se actualizan al instante. Los datos son ficticios y se quedan en tu navegador.',
-  income:'Ingresos',expenses:'Gastos',balance:'Balance',rate:'Tasa de ahorro',ofIncome:'de tus ingresos',
-  byCategory:'Gastos por categoría',chart:'Gráfica de gastos',totalExpenses:'Total de gastos',totals:'Sumatoria',sumIncome:'Σ Ingresos',sumExpenses:'Σ Gastos',sumBalance:'Balance = Σ Ingresos − Σ Gastos',txCount:'movimientos',budgets:'Presupuestos',transactions:'Movimientos',reset:'Reiniciar demo',
+  sub:'Demo interactiva de <strong>CuentaClara</strong>, la app de finanzas personales construida con Python, Flask y SQLite. Añade o elimina movimientos abajo: los totales, el desglose por categoría y los presupuestos se actualizan al instante. Los datos son ficticios y se quedan en tu navegador.',
+  income:'Ingresos',expenses:'Salidas',balance:'Balance',rate:'Tasa de ahorro',ofIncome:'de tus ingresos',
+  byCategory:'Salidas por categoría',chart:'Gráfica de salidas',totalExpenses:'Total de salidas',totals:'Sumatoria',sumIncome:'Σ Ingresos',sumExpenses:'Σ Salidas',sumBalance:'Balance = Σ Ingresos − Σ Salidas',txCount:'movimientos',budgets:'Presupuestos',transactions:'Movimientos',reset:'Reiniciar demo',
   description:'Concepto',category:'Categoría',amount:'Importe',newTx:'Nuevo movimiento',type:'Tipo',
-  expense:'Gasto',incomeOne:'Ingreso',amountEur:'Importe (€)',add:'Añadir movimiento',del:'Eliminar',
-  placeholder:'Ej.: Supermercado',noExpenses:'Sin gastos todavía.',noTx:'Sin movimientos.',exceeded:'⚠ Presupuesto superado en ',
-  footer:'CuentaClara · Proyecto original de <strong>Wilmer Prada</strong>, desarrollador Python en Madrid · App completa: Python · Flask · SQLite · pytest · GitHub Actions · <a href="/">Volver al portafolio</a>'}};
+  expense:'Salida',incomeOne:'Ingreso',amountEur:'Importe (€)',add:'Añadir movimiento',del:'Eliminar',
+  placeholder:'Ej.: Supermercado',noExpenses:'Sin salidas todavía.',noTx:'Sin movimientos.',exceeded:'⚠ Presupuesto superado en ',
+  footer:'CuentaClara · App completa: Python · Flask · SQLite · pytest · GitHub Actions · <a href="/">Volver al portafolio</a>'}};
 const CAT_ES={Salary:'Nómina',Freelance:'Freelance','Other income':'Otros ingresos',Housing:'Vivienda',Food:'Alimentación',Transport:'Transporte',Health:'Salud',Leisure:'Ocio',Utilities:'Servicios',Education:'Educación'};
 const CONCEPT_ES={'December salary':'Nómina de diciembre','Freelance project':'Proyecto freelance',Rent:'Alquiler','Weekly groceries':'Supermercado semanal','Transport pass':'Abono transporte','Fibre and mobile':'Fibra y móvil','Dinner with friends':'Cena con amigos','Python course':'Curso de Python',Pharmacy:'Farmacia'};
 const CATS={income:['Salary','Freelance','Other income'],expense:['Housing','Food','Transport','Health','Leisure','Utilities','Education']};
