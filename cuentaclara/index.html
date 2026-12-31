@@ -7,8 +7,10 @@
 <meta name="description" content="Live demo of CuentaClara, an expense accounting app by Wilmer Prada built with Python, Flask and SQLite.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f3;color:#17211b}
-a{color:#0f766e;text-decoration:none;font-weight:650}header{background:#10231c;color:#fff;padding:18px 5vw;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+a{color:#0f766e;text-decoration:none;font-weight:650}header{background:#10231c;color:#fff;padding:18px 5vw;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .logo{font-size:28px;font-weight:850;color:#fff}.logo span{color:#5eead4}.badge{background:#134e4a;color:#99f6e4;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.06em}
+.lang{display:flex;border:1px solid #2f5b4c;border-radius:99px;overflow:hidden}.lang button{background:transparent;color:#d7e8df;border:0;padding:8px 16px;font-weight:800;cursor:pointer;font:inherit}
+.lang button[aria-pressed="true"]{background:#0f766e;color:#fff}
 .btn{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:750;cursor:pointer;display:inline-block}.btn.light{background:#e7efea;color:#173b31}
 main{max-width:1180px;margin:auto;padding:34px 5vw 60px}h1{font-size:clamp(32px,5vw,54px);margin:0 0 8px;letter-spacing:-1.5px}.sub{color:#5c6b62;margin:0 0 26px;max-width:760px;line-height:1.55}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:#fff;border:1px solid #dfe7e1;border-radius:18px;padding:22px;box-shadow:0 8px 28px #10231c0d}
@@ -25,44 +27,66 @@ footer{padding:26px 5vw;color:#68776e;border-top:1px solid #dfe7e1;line-height:1
 <body>
 <header>
   <a class="logo" href="/">◐ Cuenta<span>Clara</span></a>
-  <span class="badge">LIVE DEMO</span>
-  <span style="margin-left:auto"><a href="https://github.com/WilmerPrada/proyectos-python/tree/main/2026-12-31-cuentaclara-expense-accounting" target="_blank" rel="noopener" style="color:#d7e8df">View the Python code on GitHub →</a></span>
+  <span class="badge" data-i18n="badge">LIVE DEMO</span>
+  <span style="margin-left:auto"><a href="https://github.com/WilmerPrada/proyectos-python/tree/main/2026-12-31-cuentaclara-expense-accounting" target="_blank" rel="noopener" style="color:#d7e8df" data-i18n="code">View the Python code on GitHub →</a></span>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" id="lang-en" aria-pressed="true">EN</button>
+    <button type="button" id="lang-es" aria-pressed="false">ES</button>
+  </div>
 </header>
 <main>
-  <h1>Your money, made clear.</h1>
-  <p class="sub">Interactive demo of <strong>CuentaClara</strong>, the expense accounting app by <strong>Wilmer Prada</strong> built with Python, Flask and SQLite. Add or delete transactions below — totals, category breakdown and budgets update instantly. Demo data is fictional and stays in your browser.</p>
-
+  <h1 data-i18n="h1">Your money, made clear.</h1>
+  <p class="sub" data-i18n-html="sub"></p>
   <section class="grid">
-    <div class="card"><div class="k">Income</div><div class="big pos" id="income">—</div></div>
-    <div class="card"><div class="k">Expenses</div><div class="big neg" id="expense">—</div></div>
-    <div class="card"><div class="k">Balance</div><div class="big" id="balance">—</div></div>
-    <div class="card"><div class="k">Savings rate</div><div class="big" id="rate">—</div><span class="muted">of your income</span></div>
+    <div class="card"><div class="k" data-i18n="income">Income</div><div class="big pos" id="income">—</div></div>
+    <div class="card"><div class="k" data-i18n="expenses">Expenses</div><div class="big neg" id="expense">—</div></div>
+    <div class="card"><div class="k" data-i18n="balance">Balance</div><div class="big" id="balance">—</div></div>
+    <div class="card"><div class="k" data-i18n="rate">Savings rate</div><div class="big" id="rate">—</div><span class="muted" data-i18n="ofIncome">of your income</span></div>
   </section>
-
   <section class="two">
-    <div class="card"><h2>Expenses by category</h2><div id="breakdown"></div></div>
-    <div class="card"><h2>Budgets</h2><div id="budgets"></div></div>
+    <div class="card"><h2 data-i18n="byCategory">Expenses by category</h2><div id="breakdown"></div></div>
+    <div class="card"><h2 data-i18n="budgets">Budgets</h2><div id="budgets"></div></div>
   </section>
-
   <section class="two">
     <div class="card">
-      <div class="row"><h2>Transactions</h2><button class="btn light" id="reset" type="button">Reset demo</button></div>
-      <table><thead><tr><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="row"><h2 data-i18n="transactions">Transactions</h2><button class="btn light" id="reset" type="button" data-i18n="reset">Reset demo</button></div>
+      <table><thead><tr><th data-i18n="description">Description</th><th data-i18n="category">Category</th><th data-i18n="amount">Amount</th><th></th></tr></thead><tbody id="rows"></tbody></table>
     </div>
     <div class="card">
-      <h2>New transaction</h2>
+      <h2 data-i18n="newTx">New transaction</h2>
       <form id="add">
-        <label>Description<input name="concept" required maxlength="60" placeholder="E.g. Groceries"></label>
-        <label>Type<select name="kind" id="kind"><option value="expense">Expense</option><option value="income">Income</option></select></label>
-        <label>Category<select name="category" id="category"></select></label>
-        <label>Amount (€)<input name="amount" required type="number" min="0.01" step="0.01" placeholder="24.90"></label>
-        <button class="btn">Add transaction</button>
+        <label><span data-i18n="description">Description</span><input name="concept" id="concept" required maxlength="60"></label>
+        <label><span data-i18n="type">Type</span><select name="kind" id="kind"><option value="expense" data-i18n="expense">Expense</option><option value="income" data-i18n="incomeOne">Income</option></select></label>
+        <label><span data-i18n="category">Category</span><select name="category" id="category"></select></label>
+        <label><span data-i18n="amountEur">Amount (€)</span><input name="amount" required type="number" min="0.01" step="0.01" placeholder="24.90"></label>
+        <button class="btn" data-i18n="add">Add transaction</button>
       </form>
     </div>
   </section>
 </main>
-<footer>CuentaClara · An original project by <strong>Wilmer Prada</strong>, Python Developer in Madrid · Full app: Python · Flask · SQLite · pytest · GitHub Actions · <a href="/">Back to portfolio</a></footer>
+<footer data-i18n-html="footer"></footer>
 <script>
+const I18N={
+ en:{title:'CuentaClara — Live Demo · Wilmer Prada',badge:'LIVE DEMO',code:'View the Python code on GitHub →',
+  h1:'Your money, made clear.',
+  sub:'Interactive demo of <strong>CuentaClara</strong>, the expense accounting app by <strong>Wilmer Prada</strong> built with Python, Flask and SQLite. Add or delete transactions below — totals, category breakdown and budgets update instantly. Demo data is fictional and stays in your browser.',
+  income:'Income',expenses:'Expenses',balance:'Balance',rate:'Savings rate',ofIncome:'of your income',
+  byCategory:'Expenses by category',budgets:'Budgets',transactions:'Transactions',reset:'Reset demo',
+  description:'Description',category:'Category',amount:'Amount',newTx:'New transaction',type:'Type',
+  expense:'Expense',incomeOne:'Income',amountEur:'Amount (€)',add:'Add transaction',del:'Delete',
+  placeholder:'E.g. Groceries',noExpenses:'No expenses yet.',noTx:'No transactions.',exceeded:'⚠ Budget exceeded by ',
+  footer:'CuentaClara · An original project by <strong>Wilmer Prada</strong>, Python Developer in Madrid · Full app: Python · Flask · SQLite · pytest · GitHub Actions · <a href="/">Back to portfolio</a>'},
+ es:{title:'CuentaClara — Demo en vivo · Wilmer Prada',badge:'DEMO EN VIVO',code:'Ver el código Python en GitHub →',
+  h1:'Tu dinero, claro.',
+  sub:'Demo interactiva de <strong>CuentaClara</strong>, la app de contabilidad de gastos de <strong>Wilmer Prada</strong> construida con Python, Flask y SQLite. Añade o elimina movimientos abajo: los totales, el desglose por categoría y los presupuestos se actualizan al instante. Los datos son ficticios y se quedan en tu navegador.',
+  income:'Ingresos',expenses:'Gastos',balance:'Balance',rate:'Tasa de ahorro',ofIncome:'de tus ingresos',
+  byCategory:'Gastos por categoría',budgets:'Presupuestos',transactions:'Movimientos',reset:'Reiniciar demo',
+  description:'Concepto',category:'Categoría',amount:'Importe',newTx:'Nuevo movimiento',type:'Tipo',
+  expense:'Gasto',incomeOne:'Ingreso',amountEur:'Importe (€)',add:'Añadir movimiento',del:'Eliminar',
+  placeholder:'Ej.: Supermercado',noExpenses:'Sin gastos todavía.',noTx:'Sin movimientos.',exceeded:'⚠ Presupuesto superado en ',
+  footer:'CuentaClara · Proyecto original de <strong>Wilmer Prada</strong>, desarrollador Python en Madrid · App completa: Python · Flask · SQLite · pytest · GitHub Actions · <a href="/">Volver al portafolio</a>'}};
+const CAT_ES={Salary:'Nómina',Freelance:'Freelance','Other income':'Otros ingresos',Housing:'Vivienda',Food:'Alimentación',Transport:'Transporte',Health:'Salud',Leisure:'Ocio',Utilities:'Servicios',Education:'Educación'};
+const CONCEPT_ES={'December salary':'Nómina de diciembre','Freelance project':'Proyecto freelance',Rent:'Alquiler','Weekly groceries':'Supermercado semanal','Transport pass':'Abono transporte','Fibre and mobile':'Fibra y móvil','Dinner with friends':'Cena con amigos','Python course':'Curso de Python',Pharmacy:'Farmacia'};
 const CATS={income:['Salary','Freelance','Other income'],expense:['Housing','Food','Transport','Health','Leisure','Utilities','Education']};
 const COLORS={Housing:'#7c3aed',Food:'#ea580c',Transport:'#0284c7',Health:'#db2777',Leisure:'#d97706',Utilities:'#475569',Education:'#4f46e5'};
 const BUDGETS={Housing:1000,Food:400,Transport:80,Leisure:150,Utilities:120,Education:100};
@@ -76,39 +100,54 @@ const SEED=[
  {concept:'Dinner with friends',category:'Leisure',kind:'expense',amount:38.50},
  {concept:'Python course',category:'Education',kind:'expense',amount:79},
  {concept:'Pharmacy',category:'Health',kind:'expense',amount:23.45}];
-let items;
-try{items=JSON.parse(localStorage.getItem('cuentaclara-demo'))||structuredClone(SEED)}catch(e){items=structuredClone(SEED)}
-const eur=n=>(n<0?'-':'')+'€'+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+let lang='en';try{lang=localStorage.getItem('cuentaclara-lang')==='es'?'es':'en'}catch(e){}
+let items;try{items=JSON.parse(localStorage.getItem('cuentaclara-demo'))||structuredClone(SEED)}catch(e){items=structuredClone(SEED)}
+const t=k=>I18N[lang][k];
+const catName=c=>lang==='es'?(CAT_ES[c]||c):c;
+const conceptName=c=>lang==='es'?(CONCEPT_ES[c]||c):c;
+const eur=n=>new Intl.NumberFormat(lang==='es'?'es-ES':'en-GB',{style:'currency',currency:'EUR'}).format(n);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{localStorage.setItem('cuentaclara-demo',JSON.stringify(items))}catch(e){}}
 function render(){
- const income=items.filter(t=>t.kind==='income').reduce((s,t)=>s+t.amount,0);
- const expense=items.filter(t=>t.kind==='expense').reduce((s,t)=>s+t.amount,0);
+ const income=items.filter(x=>x.kind==='income').reduce((s,x)=>s+x.amount,0);
+ const expense=items.filter(x=>x.kind==='expense').reduce((s,x)=>s+x.amount,0);
  const balance=income-expense;
  document.getElementById('income').textContent=eur(income);
  document.getElementById('expense').textContent=eur(expense);
  const bal=document.getElementById('balance');bal.textContent=eur(balance);bal.className='big '+(balance>=0?'pos':'neg');
  document.getElementById('rate').textContent=(income?Math.round(balance*100/income):0)+'%';
- const byCat={};items.filter(t=>t.kind==='expense').forEach(t=>byCat[t.category]=(byCat[t.category]||0)+t.amount);
+ const byCat={};items.filter(x=>x.kind==='expense').forEach(x=>byCat[x.category]=(byCat[x.category]||0)+x.amount);
  document.getElementById('breakdown').innerHTML=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>{
   const pct=expense?Math.round(v*100/expense):0;
-  return `<div class="row"><span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${COLORS[c]||'#0f766e'}"></i> ${c}</span><strong>${eur(v)} · ${pct}%</strong></div><div class="bar" style="margin:7px 0 15px"><i style="width:${pct}%;background:${COLORS[c]||'#0f766e'}"></i></div>`}).join('')||'<p class="muted">No expenses yet.</p>';
+  return `<div class="row"><span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${COLORS[c]||'#0f766e'}"></i> ${catName(c)}</span><strong>${eur(v)} · ${pct}%</strong></div><div class="bar" style="margin:7px 0 15px"><i style="width:${pct}%;background:${COLORS[c]||'#0f766e'}"></i></div>`}).join('')||`<p class="muted">${t('noExpenses')}</p>`;
  document.getElementById('budgets').innerHTML=Object.entries(BUDGETS).map(([c,limit])=>{
   const spent=byCat[c]||0,pct=Math.round(spent*100/limit);
-  return `<div class="row"><span>${c}</span><strong>${eur(spent)} / ${eur(limit)}</strong></div><div class="bar" style="margin:7px 0 15px"><i style="width:${Math.min(pct,100)}%;background:${pct>100?'#dc2626':'#0f766e'}"></i></div>${pct>100?`<p class="neg">⚠ Budget exceeded by ${eur(spent-limit)}</p>`:''}`}).join('');
- document.getElementById('rows').innerHTML=items.map((t,i)=>`<tr><td><strong>${esc(t.concept)}</strong></td><td><span class="pill ${t.kind}">${esc(t.category)}</span></td><td class="${t.kind==='income'?'pos':'neg'}"><strong>${t.kind==='income'?'+':'−'}${eur(t.amount)}</strong></td><td><button class="danger" data-del="${i}" type="button">Delete</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">No transactions.</td></tr>';
+  return `<div class="row"><span>${catName(c)}</span><strong>${eur(spent)} / ${eur(limit)}</strong></div><div class="bar" style="margin:7px 0 15px"><i style="width:${Math.min(pct,100)}%;background:${pct>100?'#dc2626':'#0f766e'}"></i></div>${pct>100?`<p class="neg">${t('exceeded')}${eur(spent-limit)}</p>`:''}`}).join('');
+ document.getElementById('rows').innerHTML=items.map((x,i)=>`<tr><td><strong>${esc(conceptName(x.concept))}</strong></td><td><span class="pill ${x.kind}">${esc(catName(x.category))}</span></td><td class="${x.kind==='income'?'pos':'neg'}"><strong>${x.kind==='income'?'+':'−'}${eur(x.amount)}</strong></td><td><button class="danger" data-del="${i}" type="button">${t('del')}</button></td></tr>`).join('')||`<tr><td colspan="4" class="muted">${t('noTx')}</td></tr>`;
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{items.splice(+b.dataset.del,1);save();render()});
 }
 const kindEl=document.getElementById('kind'),catEl=document.getElementById('category');
-function syncCats(){catEl.innerHTML=CATS[kindEl.value].map(c=>`<option>${c}</option>`).join('')}
-kindEl.onchange=syncCats;syncCats();
+function syncCats(){const cur=catEl.value;catEl.innerHTML=CATS[kindEl.value].map(c=>`<option value="${c}">${catName(c)}</option>`).join('');if(CATS[kindEl.value].includes(cur))catEl.value=cur}
+kindEl.onchange=syncCats;
+function setLang(next){
+ lang=next;document.documentElement.lang=next;document.title=t('title');
+ document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+ document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
+ document.getElementById('concept').placeholder=t('placeholder');
+ document.getElementById('lang-en').setAttribute('aria-pressed',String(lang==='en'));
+ document.getElementById('lang-es').setAttribute('aria-pressed',String(lang==='es'));
+ try{localStorage.setItem('cuentaclara-lang',lang)}catch(e){}
+ syncCats();render();
+}
+document.getElementById('lang-en').onclick=()=>setLang('en');
+document.getElementById('lang-es').onclick=()=>setLang('es');
 document.getElementById('add').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
  const amount=Math.round(parseFloat(f.get('amount'))*100)/100;
  if(!amount||amount<=0)return;
  items.unshift({concept:f.get('concept').trim(),category:f.get('category'),kind:f.get('kind'),amount});
  save();render();e.target.reset();syncCats()};
 document.getElementById('reset').onclick=()=>{items=structuredClone(SEED);save();render()};
-render();
+setLang(lang);
 </script>
 </body>
 </html>
