@@ -232,6 +232,49 @@ html[data-theme="dark"] .tech-row span:hover{border-color:#ffc928!important;box-
 .tech-row span:nth-child(7):hover{background:linear-gradient(135deg,#24292f,#57606a)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 20px 38px rgba(36,41,47,.5)}
 html[data-theme="dark"] .tech-row span:hover{color:#fff!important}
 </style>
+<style id="full-responsive">
+/* Toda la página responsive */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+img,video,iframe,svg{max-width:100%}
+img,video{height:auto}
+.container,.container-fluid{max-width:100%}
+h1,h2,h3,p,a,span{overflow-wrap:break-word}
+@media(max-width:991.98px){
+ .hero{padding:8rem 0 4.5rem}.hero-stage{min-height:500px;margin-top:2rem}
+ .section,.section-alt,.contact-section{padding:4.5rem 0!important}
+ .custom-nav .navbar-collapse{padding:1rem 0}.custom-nav .nav-link{padding:.65rem 0}
+}
+@media(max-width:767.98px){
+ .hero h1{font-size:clamp(2.35rem,11vw,3.4rem)}
+ .hero .lead{font-size:1.05rem}
+ .hero-actions{gap:.75rem}.hero-actions .btn{flex:1 1 100%;text-align:center}
+ .identity-chip{align-items:flex-start}.identity-chip img{width:48px;height:48px;flex:0 0 auto}
+ .tech-row{gap:.55rem;margin-top:2rem}.tech-row span{padding:.5rem .85rem;font-size:.95rem}
+ .hero-stage{min-height:470px}.code-window{inset:12% 0 auto}.code-window pre{overflow-x:auto;font-size:.78rem;padding:1rem}
+ .float-card{max-width:calc(100% - 1rem)}.float-python{left:0}.float-github{right:0}
+ .calc-card{width:min(250px,78vw);right:0}
+ .skill-card,.project-card,.collection-card,.stat{height:auto!important;min-height:0!important}
+ .collection-grid,.projects-grid,[class*="grid"]{grid-template-columns:1fr!important}
+ footer{text-align:center}
+}
+@media(max-width:575.98px){
+ .container{padding-left:1rem;padding-right:1rem}
+ .hero{padding:7rem 0 3.5rem}.hero h1{font-size:clamp(2.15rem,12vw,2.8rem)}
+ .availability{max-width:100%;font-size:.9rem}
+ .hero-stage{min-height:440px}.calc-card{width:min(220px,72vw)}
+ .float-python img{width:38px;height:38px}.float-card{padding:.8rem .9rem;font-size:.92rem}
+ .section,.section-alt,.contact-section{padding:3.5rem 0!important}
+ .navbar-brand{font-size:1.12rem!important}.navbar-brand img{width:38px!important;height:38px!important}
+ .lang-switch .btn,.theme-toggle{padding:.35rem .55rem;font-size:.85rem}
+ .calculator-float{max-width:calc(100vw - 2rem)}
+}
+@media(max-width:420px){
+ .tech-row span{flex:1 1 calc(50% - .55rem);text-align:center}
+ .hero-stage{min-height:420px}.float-github{display:none}
+ .identity-chip{font-size:.95rem}
+}
+</style>
 </head>
 <body>
 <header>
