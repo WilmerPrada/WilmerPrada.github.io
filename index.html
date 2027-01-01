@@ -98,6 +98,22 @@ body{overflow-x:hidden}
 @media(max-width:575.98px){#about .stat{min-height:160px;padding:1.65rem 1.4rem!important}#about .stat strong{font-size:1.9rem}}
 @media(prefers-reduced-motion:reduce){#about .stat,#about .stat::before,#about .stat::after{animation:none}#about .stat:hover{transform:none}}
 </style>
+<style id="dynamic-nav-scroll">
+.custom-nav{transition:background .45s ease,box-shadow .45s ease,padding .35s ease,border-color .45s ease;border-bottom:1px solid transparent}
+.custom-nav .navbar-brand,.custom-nav .nav-link,.custom-nav .accent,.custom-nav .lang-switch .btn{transition:color .35s ease,background .35s ease,border-color .35s ease}
+.custom-nav.nav-scrolled{background:linear-gradient(135deg,rgba(7,26,61,.97),rgba(4,12,30,.97))!important;backdrop-filter:blur(18px);box-shadow:0 18px 45px rgba(7,26,61,.38);padding:.4rem 0;border-bottom-color:rgba(255,201,40,.45)}
+.custom-nav.nav-scrolled .navbar-brand{color:#fff!important}
+.custom-nav.nav-scrolled .accent{color:#ffc928}
+.custom-nav.nav-scrolled .nav-link{color:rgba(255,255,255,.92)!important}
+.custom-nav.nav-scrolled .nav-link:hover,.custom-nav.nav-scrolled .nav-link:focus-visible{color:#ffc928!important}
+.custom-nav.nav-scrolled .lang-switch .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.custom-nav.nav-scrolled .lang-switch .btn:hover{border-color:#ffc928;color:#ffc928}
+.custom-nav.nav-scrolled .lang-switch .btn.active{background:#ffc928;color:#071a3d;border-color:#ffc928}
+.custom-nav.nav-scrolled .navbar-toggler{border-color:rgba(255,255,255,.5)}
+.custom-nav.nav-scrolled .navbar-toggler-icon{filter:invert(1) brightness(2)}
+.custom-nav.nav-scrolled .calculator-float{background:linear-gradient(135deg,#ffc928,#ffb703)!important;color:#071a3d!important;box-shadow:0 14px 30px rgba(255,183,3,.35)!important}
+@media(prefers-reduced-motion:reduce){.custom-nav,.custom-nav .navbar-brand,.custom-nav .nav-link,.custom-nav .accent,.custom-nav .lang-switch .btn{transition:none}}
+</style>
 </head>
 <body>
 <header>
@@ -229,6 +245,15 @@ app = FastAPI()
   els.forEach(function(el,i){el.classList.add('reveal');el.style.setProperty('--reveal-delay',((i%4)*90)+'ms')});
   var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('.custom-nav');if(!nav)return;
+  var ticking=false;
+  function update(){nav.classList.toggle('nav-scrolled',window.scrollY>40);ticking=false}
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  update();
 })();
 </script>
 </body>
