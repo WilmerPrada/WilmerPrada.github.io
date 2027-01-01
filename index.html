@@ -208,6 +208,18 @@ html[data-theme="dark"] .identity-chip,html[data-theme="dark"] .float-card small
 html[data-theme="dark"] .code-window .kw{color:#f0abfc}html[data-theme="dark"] .code-window .fn{color:#6ee7b7}html[data-theme="dark"] .code-window .str{color:#fcd34d}html[data-theme="dark"] .code-window .com{color:#a8bdd8}
 html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
 </style>
+<style id="tech-tags-motion">
+/* Movimiento etiquetas Python Flask FastAPI SQLite APIs Bootstrap GitHub */
+.tech-row span{display:inline-block;position:relative;overflow:hidden;will-change:transform;animation:techTagFloat 4.8s ease-in-out infinite;transition:box-shadow .35s ease,border-color .35s ease,background .35s ease,color .35s ease}
+.tech-row span::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(125,184,255,.35) 50%,transparent 65%);transform:translateX(-130%);animation:techTagShine 5.6s ease-in-out infinite;pointer-events:none}
+.tech-row span:nth-child(1){animation-delay:0s}.tech-row span:nth-child(2){animation-delay:-.7s;animation-duration:5.2s}.tech-row span:nth-child(3){animation-delay:-1.4s;animation-duration:4.5s}.tech-row span:nth-child(4){animation-delay:-2.1s;animation-duration:5.5s}.tech-row span:nth-child(5){animation-delay:-2.8s;animation-duration:4.7s}.tech-row span:nth-child(6){animation-delay:-3.5s;animation-duration:5.3s}.tech-row span:nth-child(7){animation-delay:-4.2s;animation-duration:4.9s}
+.tech-row span:nth-child(2)::after{animation-delay:-.8s}.tech-row span:nth-child(3)::after{animation-delay:-1.6s}.tech-row span:nth-child(4)::after{animation-delay:-2.4s}.tech-row span:nth-child(5)::after{animation-delay:-3.2s}.tech-row span:nth-child(6)::after{animation-delay:-4s}.tech-row span:nth-child(7)::after{animation-delay:-4.8s}
+.tech-row span:hover{animation-play-state:paused;transform:translateY(-6px) scale(1.06);border-color:#075fe0;box-shadow:0 18px 34px rgba(7,95,224,.28)}
+html[data-theme="dark"] .tech-row span:hover{border-color:#ffc928!important;box-shadow:0 18px 34px rgba(255,201,40,.25)}
+@keyframes techTagFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-7px) rotate(-1deg)}}
+@keyframes techTagShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){.tech-row span,.tech-row span::after{animation:none}.tech-row span:hover{transform:none}}
+</style>
 </head>
 <body>
 <header>
