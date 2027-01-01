@@ -94,3 +94,44 @@
     });
   }
 })();
+
+/* Cookie notice: technical storage only, no analytics or advertising */
+(function () {
+  var KEY = 'python-code-cookie-consent';
+  var texts = {
+    en: { title: 'Cookies & privacy', body: 'This website uses only technical storage to remember your language, theme and cookie choice. No analytics or advertising cookies.', accept: 'Accept', reject: 'Reject', more: 'Privacy & cookies' },
+    es: { title: 'Cookies y privacidad', body: 'Esta web solo usa almacenamiento técnico para recordar tu idioma, tema y elección de cookies. Sin cookies de analítica ni publicidad.', accept: 'Aceptar', reject: 'Rechazar', more: 'Privacidad y cookies' }
+  };
+  var style = document.createElement('style');
+  style.textContent = '#cookieNotice{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:3000;max-width:760px;margin:auto;background:#071a3d;color:#fff;border:1px solid rgba(147,197,253,.45);border-radius:20px;box-shadow:0 28px 70px rgba(7,26,61,.38);padding:1.1rem 1.25rem}#cookieNotice h2{font-size:1.15rem;margin:0 0 .45rem;color:#fff}#cookieNotice p{margin:0;color:#dbeafe;line-height:1.55}#cookieNotice .cookie-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}#cookieNotice button,#cookieNotice a{border-radius:999px;padding:.65rem 1.15rem;font-weight:800;text-decoration:none}#cookieAccept{background:#ffc928;color:#071a3d;border:0}#cookieReject{background:transparent;color:#fff;border:1.5px solid #fff}#cookieNotice a{color:#ffc928;border:1.5px solid rgba(255,201,40,.65)}@media(max-width:575.98px){#cookieNotice{left:.6rem;right:.6rem;bottom:.6rem}#cookieNotice button,#cookieNotice a{flex:1;text-align:center}}';
+  document.head.appendChild(style);
+  function lang() { return (document.documentElement.lang || 'en').indexOf('es') === 0 ? 'es' : 'en'; }
+  function show() {
+    if (document.getElementById('cookieNotice')) return;
+    var t = texts[lang()];
+    var box = document.createElement('section');
+    box.id = 'cookieNotice';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', t.title);
+    box.innerHTML = '<h2></h2><p></p><div class="cookie-actions"><button type="button" id="cookieAccept"></button><button type="button" id="cookieReject"></button><a href="/legal.html#cookies"></a></div>';
+    box.querySelector('h2').textContent = t.title;
+    box.querySelector('p').textContent = t.body;
+    box.querySelector('#cookieAccept').textContent = t.accept;
+    box.querySelector('#cookieReject').textContent = t.reject;
+    box.querySelector('a').textContent = t.more;
+    document.body.appendChild(box);
+    function choose(value) { try { localStorage.setItem(KEY, value); } catch (e) {} box.remove(); }
+    box.querySelector('#cookieAccept').addEventListener('click', function () { choose('accepted'); });
+    box.querySelector('#cookieReject').addEventListener('click', function () { choose('rejected'); });
+  }
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-cookie-settings]');
+    if (link) { event.preventDefault(); try { localStorage.removeItem(KEY); } catch (e) {} show(); }
+    if (event.target.closest('[data-lang]')) {
+      setTimeout(function () { var old = document.getElementById('cookieNotice'); if (old) { old.remove(); show(); } }, 0);
+    }
+  });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved !== 'accepted' && saved !== 'rejected') show();
+})();
