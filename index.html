@@ -220,6 +220,18 @@ html[data-theme="dark"] .tech-row span:hover{border-color:#ffc928!important;box-
 @keyframes techTagShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
 @media(prefers-reduced-motion:reduce){.tech-row span,.tech-row span::after{animation:none}.tech-row span:hover{transform:none}}
 </style>
+<style id="tech-tags-hover-colors">
+/* Al pasar el mouse: color y sombra propios por etiqueta */
+.tech-row span{cursor:default}
+.tech-row span:nth-child(1):hover{background:linear-gradient(135deg,#3776ab,#ffc928)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 20px 38px rgba(55,118,171,.45),0 8px 18px rgba(255,201,40,.35)}
+.tech-row span:nth-child(2):hover{background:linear-gradient(135deg,#111827,#374151)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 20px 38px rgba(17,24,39,.45)}
+.tech-row span:nth-child(3):hover{background:linear-gradient(135deg,#009688,#00bfa5)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 20px 38px rgba(0,150,136,.45)}
+.tech-row span:nth-child(4):hover{background:linear-gradient(135deg,#0f80cc,#38bdf8)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 20px 38px rgba(15,128,204,.45)}
+.tech-row span:nth-child(5):hover{background:linear-gradient(135deg,#7c3aed,#c026d3)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 20px 38px rgba(124,58,237,.45)}
+.tech-row span:nth-child(6):hover{background:linear-gradient(135deg,#7952b3,#a78bfa)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 20px 38px rgba(121,82,179,.48)}
+.tech-row span:nth-child(7):hover{background:linear-gradient(135deg,#24292f,#57606a)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 20px 38px rgba(36,41,47,.5)}
+html[data-theme="dark"] .tech-row span:hover{color:#fff!important}
+</style>
 </head>
 <body>
 <header>
