@@ -16,6 +16,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261229-waveform">
+<style>
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-video{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(7px) brightness(.5) saturate(1.15);z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(5,10,24,.88) 25%,rgba(5,10,24,.62) 60%,rgba(5,10,24,.42)),radial-gradient(60% 80% at 80% 20%,rgba(56,189,248,.22),transparent)}
+.hero h1,.hero h2,.hero .lead,.hero .eyebrow{text-shadow:0 2px 18px rgba(0,0,0,.75)}
+.hero .lead{color:#f1f5ff!important}
+@media(max-width:768px){.hero-video{filter:blur(5px) brightness(.42)}.hero::before{background:linear-gradient(180deg,rgba(5,10,24,.82),rgba(5,10,24,.68))}}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -37,6 +46,7 @@
 </header>
 <main id="top">
 <section class="hero">
+<video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="https://cdn.coverr.co/videos/coverr-coding-technology-5974/360p.mp4" type="video/mp4"></video>
 <div class="container">
 <div class="row align-items-center g-5">
 <div class="col-lg-7">
