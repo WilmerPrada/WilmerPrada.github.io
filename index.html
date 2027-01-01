@@ -7,7 +7,7 @@
 <meta name="description" content="Wilmer Prada — Python Developer in Madrid. Backend &amp; Full Stack with Flask, FastAPI, SQLite and APIs. Web design, e-commerce and secure Python websites.">
 <meta name="author" content="Wilmer Prada">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#f4f8ff">
+<meta name="theme-color" content="#071a3d">
 <script>(function(){try{var t=localStorage.getItem('python-code-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="canonical" href="https://wilmerprada.github.io/">
 <link rel="alternate" hreflang="en" href="https://wilmerprada.github.io/">
@@ -295,6 +295,43 @@ h1,h2,h3,p,a,span{overflow-wrap:break-word}
 @media (prefers-reduced-motion:reduce){
  .collection-row .collection-card,.collection-row .collection-card__image,.collection-row .collection-card__live{animation:none!important;transition:none!important;transform:none!important}
  .collection-row .collection-card::after{display:none!important}
+}
+</style>
+<style id="dark-blue-blurred-moving-bg">
+/* Darker blue blurred moving background across the whole page; white cards keep their contrast. */
+html{background:#04122e}
+body{position:relative;background:linear-gradient(180deg,#04122e 0%,#071a3d 42%,#0a2452 72%,#04122e 100%);color:#dbeafe}
+body::before,body::after{content:"";position:fixed;inset:-18%;z-index:0;pointer-events:none;filter:blur(48px)}
+body::before{background:radial-gradient(38% 32% at 18% 22%,rgba(14,116,233,.42),transparent 70%),radial-gradient(34% 30% at 84% 18%,rgba(56,189,248,.30),transparent 72%),radial-gradient(42% 36% at 72% 82%,rgba(7,95,224,.36),transparent 72%)}
+body::after{background:radial-gradient(30% 26% at 88% 68%,rgba(255,201,40,.16),transparent 70%),radial-gradient(36% 30% at 12% 86%,rgba(37,99,235,.34),transparent 72%),radial-gradient(28% 24% at 48% 42%,rgba(125,211,252,.18),transparent 70%)}
+main,footer{position:relative;z-index:1}
+.hero,.section,.section-alt{background:transparent!important}
+.hero::before{background:radial-gradient(60% 100% at 20% 100%,rgba(14,116,233,.34),transparent 70%),radial-gradient(55% 100% at 85% 100%,rgba(255,201,40,.18),transparent 70%)}
+.hero::after{border-color:rgba(125,211,252,.20)}
+.hero h1{color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+.hero h1 .python,.hero h1 .code-word{color:#7dd3fc}
+.hero .lead{color:#dbeafe!important;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.identity-chip{color:#c3d4ee}.identity-chip strong{color:#fff}
+.section-kicker{color:#7dd3fc!important}
+.section-title{color:#fff!important;text-shadow:0 3px 22px rgba(0,0,0,.40)}
+#about .col-lg-7>p{color:#d7e6fb}
+.contact-section{background:linear-gradient(135deg,rgba(7,26,61,.72),rgba(7,95,224,.55))!important}
+footer{background:rgba(3,10,26,.72)!important;color:#c3d4ee!important;border-top-color:rgba(147,197,253,.28)}
+footer a{color:#e0f2fe}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#020617 0%,#050d1f 45%,#071a3d 75%,#020617 100%)}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .section,html[data-theme="dark"] .section-alt{background:transparent!important}
+@keyframes blueBlurDrift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2.5%,0) scale(1.08)}}
+@keyframes blueBlurDriftRev{from{transform:translate3d(2.5%,2%,0) scale(1.06)}to{transform:translate3d(-2.5%,-2%,0) scale(1)}}
+/* Movement on desktop only: phone/tablet stay static and faster, as requested before. */
+@media (min-width:992px) and (hover:hover) and (pointer:fine){
+ body::before{animation:blueBlurDrift 22s ease-in-out infinite alternate;will-change:transform}
+ body::after{animation:blueBlurDriftRev 28s ease-in-out infinite alternate;will-change:transform}
+}
+@media (max-width:991.98px),(hover:none),(pointer:coarse){
+ body::before,body::after{animation:none!important;filter:blur(34px)}
+}
+@media (prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none!important}
 }
 </style>
 </head>
