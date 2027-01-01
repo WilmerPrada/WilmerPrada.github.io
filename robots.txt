@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wilmerprada.github.io/sitemap.xml
