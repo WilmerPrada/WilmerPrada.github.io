@@ -114,6 +114,18 @@ body{overflow-x:hidden}
 .custom-nav.nav-scrolled .calculator-float{background:linear-gradient(135deg,#ffc928,#ffb703)!important;color:#071a3d!important;box-shadow:0 14px 30px rgba(255,183,3,.35)!important}
 @media(prefers-reduced-motion:reduce){.custom-nav,.custom-nav .navbar-brand,.custom-nav .nav-link,.custom-nav .accent,.custom-nav .lang-switch .btn{transition:none}}
 </style>
+<style id="dynamic-nav-motion">
+.custom-nav .navbar-brand img{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+.custom-nav .nav-link{position:relative;transition:color .35s ease,transform .3s ease}
+.custom-nav .nav-link::after{content:"";position:absolute;left:50%;bottom:.15rem;width:0;height:3px;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#ffc928);transform:translateX(-50%);transition:width .35s cubic-bezier(.22,1,.36,1)}
+.custom-nav .nav-link:hover{transform:translateY(-2px)}
+.custom-nav .nav-link:hover::after,.custom-nav .nav-link:focus-visible::after{width:70%}
+.custom-nav.nav-scrolled{animation:navDrop .45s cubic-bezier(.22,1,.36,1)}
+.custom-nav.nav-scrolled .navbar-brand img{transform:scale(.9) rotate(-6deg);box-shadow:0 8px 22px rgba(255,201,40,.35)}
+.custom-nav.nav-scrolled .navbar-brand{letter-spacing:-.01em}
+@keyframes navDrop{from{transform:translateY(-8px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.custom-nav.nav-scrolled{animation:none}.custom-nav .navbar-brand img,.custom-nav .nav-link,.custom-nav .nav-link::after{transition:none}.custom-nav .nav-link:hover{transform:none}}
+</style>
 </head>
 <body>
 <header>
