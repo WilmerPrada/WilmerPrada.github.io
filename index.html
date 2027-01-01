@@ -17,21 +17,21 @@
 <meta property="og:description" content="Backend & Full Stack development from Madrid. Explore projects, skills and experience.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wilmerprada.github.io/">
-<meta property="og:image" content="https://wilmerprada.github.io/assets/img/logo-python-code-es.svg">
+<meta property="og:image" content="https://wilmerprada.github.io/assets/img/logo-negro.svg">
 <meta property="og:image:alt" content="python.code.es — Wilmer Prada Python Developer logo">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wilmer Prada — Python Developer | python.code.es">
 <meta name="twitter:description" content="Backend &amp; Full Stack Python development in Madrid: Flask, FastAPI, SQLite, APIs and secure websites.">
-<meta name="twitter:image" content="https://wilmerprada.github.io/assets/img/logo-python-code-es.svg">
-<link rel="icon" type="image/svg+xml" href="assets/img/logo-python-code-es.svg">
-<link rel="apple-touch-icon" href="assets/img/logo-python-code-es.svg">
+<meta name="twitter:image" content="https://wilmerprada.github.io/assets/img/logo-negro.svg">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-negro.svg">
+<link rel="apple-touch-icon" href="assets/img/logo-negro.svg">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/img/wilmer-prada.jpg" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Wilmer Prada","jobTitle":"Python Developer","url":"https://wilmerprada.github.io/","image":"https://wilmerprada.github.io/assets/img/logo-python-code-es.svg","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://github.com/WilmerPrada","https://www.linkedin.com/in/wilmer-prada/","https://www.instagram.com/python.code.es/"],"knowsAbout":["Python","Flask","FastAPI","SQLite","APIs","Web development"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Wilmer Prada","jobTitle":"Python Developer","url":"https://wilmerprada.github.io/","image":"https://wilmerprada.github.io/assets/img/logo-negro.svg","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"sameAs":["https://github.com/WilmerPrada","https://www.linkedin.com/in/wilmer-prada/","https://www.instagram.com/python.code.es/"],"knowsAbout":["Python","Flask","FastAPI","SQLite","APIs","Web development"]}</script>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,12 +178,42 @@ html[data-theme="dark"] .btn-outline-dark:hover{background:#ffc928;color:#071a3d
 html[data-theme="dark"] footer{background:#040a18;color:#94a3b8;border-top-color:rgba(147,197,253,.25)}
 @media(prefers-reduced-motion:reduce){.theme-toggle,body,.section,.skill-card,.project-card,.stat,.collection-card{transition:none}.theme-toggle:hover{transform:none}}
 </style>
+<style id="dark-contrast-fix">
+/* Logo negro visible en claro y oscuro: siempre sobre fondo blanco */
+.navbar-brand img,.float-python img{background:#fff!important;padding:3px;box-sizing:border-box}
+html[data-theme="dark"] .navbar-brand img,html[data-theme="dark"] .float-python img,.custom-nav.nav-scrolled .navbar-brand img{background:#fff!important;box-shadow:0 0 0 2px rgba(255,201,40,.85),0 10px 24px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] body{color:#e2e8f0}
+html[data-theme="dark"] p,html[data-theme="dark"] li,html[data-theme="dark"] small{color:#c3d4ee}
+html[data-theme="dark"] .skill-card p,html[data-theme="dark"] .project-card p,html[data-theme="dark"] .collection-card p{color:#c3d4ee!important}
+html[data-theme="dark"] .skill-card h3,html[data-theme="dark"] .project-card h3,html[data-theme="dark"] .collection-card h3{color:#fff!important}
+html[data-theme="dark"] .tags span,html[data-theme="dark"] .tech-row span{background:#13294d!important;color:#e0f2fe!important;border:1px solid rgba(147,197,253,.55)!important}
+html[data-theme="dark"] .project-type,html[data-theme="dark"] .collection-card__type{color:#fbbf24!important}
+html[data-theme="dark"] .project-icon,html[data-theme="dark"] .skill-card i{color:#fbbf24!important}
+html[data-theme="dark"] .project-card a{color:#e0f2fe!important;border-color:rgba(224,242,254,.7)!important}
+html[data-theme="dark"] .project-card a[style*="background:#c9a86a"],html[data-theme="dark"] .collection-card__live{background:#ffc928!important;color:#071a3d!important;border-color:#ffc928!important}
+html[data-theme="dark"] .collection-card__code{color:#fff!important;border-color:rgba(255,255,255,.65)!important;background:transparent!important}
+html[data-theme="dark"] .collection-card__code:hover{background:#ffc928!important;color:#071a3d!important}
+html[data-theme="dark"] .btn{color:#fff}
+html[data-theme="dark"] .btn-hero-primary,html[data-theme="dark"] .calc-cta,html[data-theme="dark"] .btn-accent{background:linear-gradient(135deg,#075fe0,#0a2a63)!important;color:#fff!important;border-color:transparent!important}
+html[data-theme="dark"] .btn-hero-calc{background:#0b1b36!important;color:#fff!important;border-color:rgba(147,197,253,.6)!important}
+html[data-theme="dark"] .btn-outline-light{color:#fff!important;border-color:rgba(255,255,255,.75)!important}
+html[data-theme="dark"] .btn-outline-light:hover{background:#fff!important;color:#071a3d!important}
+html[data-theme="dark"] .calculator-float{background:linear-gradient(135deg,#ffc928,#ffb703)!important;color:#071a3d!important}
+html[data-theme="dark"] .contact-section,html[data-theme="dark"] .contact-section p,html[data-theme="dark"] .contact-copy{color:#e2e8f0!important}
+html[data-theme="dark"] .contact-section h2{color:#fff!important}
+html[data-theme="dark"] footer,html[data-theme="dark"] footer p,html[data-theme="dark"] footer a{color:#b6c6de!important}
+html[data-theme="dark"] footer a:hover{color:#ffc928!important}
+html[data-theme="dark"] .availability{color:#e2e8f0!important}
+html[data-theme="dark"] .identity-chip,html[data-theme="dark"] .float-card small{color:#b6c6de!important}
+html[data-theme="dark"] .code-window .kw{color:#f0abfc}html[data-theme="dark"] .code-window .fn{color:#6ee7b7}html[data-theme="dark"] .code-window .str{color:#fcd34d}html[data-theme="dark"] .code-window .com{color:#a8bdd8}
+html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
+</style>
 </head>
 <body>
 <header>
 <nav class="navbar navbar-expand-lg fixed-top navbar-light custom-nav" aria-label="Main navigation">
 <div class="container">
-<a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#top" aria-label="python.code.es — Wilmer Prada home"><img src="assets/img/logo-python-code-es.svg" width="38" height="38" alt="python.code.es logo" decoding="async" style="border-radius:50%;object-fit:cover"><span>python.code<span class="accent">.es</span></span></a>
+<a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#top" aria-label="python.code.es — Wilmer Prada home"><img src="assets/img/logo-negro.svg" width="38" height="38" alt="python.code.es logo" decoding="async" style="border-radius:50%;object-fit:cover"><span>python.code<span class="accent">.es</span></span></a>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="menu">
 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
@@ -216,7 +246,7 @@ html[data-theme="dark"] footer{background:#040a18;color:#94a3b8;border-top-color
 </div>
 <div class="col-lg-6">
 <div class="hero-stage" aria-label="Python code and calculator preview">
-<div class="float-card float-python"><img src="assets/img/logo-python-code-es.svg" width="46" height="46" alt="" decoding="async"><span><strong>Python</strong><small>Flask · FastAPI · APIs</small></span></div>
+<div class="float-card float-python"><img src="assets/img/logo-negro.svg" width="46" height="46" alt="" decoding="async"><span><strong>Python</strong><small>Flask · FastAPI · APIs</small></span></div>
 <div class="float-card float-github"><strong><i class="bi bi-github"></i> GitHub</strong><small>WilmerPrada</small></div>
 <div class="code-window"><div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="ms-2">main.py</span><span class="ms-auto">Python</span></div>
 <pre><code><span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI
