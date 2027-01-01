@@ -273,6 +273,30 @@ h1,h2,h3,p,a,span{overflow-wrap:break-word}
  .identity-chip{font-size:.95rem}
 }
 </style>
+<style id="collection-card-float">
+/* Floating collection cards: desktop mouse only; no animation on phone/tablet. */
+@media (min-width:992px) and (hover:hover) and (pointer:fine){
+ .collection-row{perspective:1200px}
+ .collection-row .collection-card{position:relative;transform-style:preserve-3d;will-change:transform;transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease,border-color .38s ease!important;transition-delay:0s!important}
+ .collection-row .collection-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 68%);transform:translateX(-120%);transition:transform .75s ease}
+ .collection-row .collection-card:hover,.collection-row .collection-card:focus-within{transform:translate3d(0,-16px,0) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(1.025);box-shadow:0 38px 75px rgba(7,26,61,.28),0 14px 28px rgba(7,95,224,.18)!important;border-color:rgba(7,95,224,.35)!important;z-index:2}
+ .collection-row .collection-card:hover::after{transform:translateX(120%)}
+ .collection-row .collection-card__image{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+ .collection-row .collection-card:hover .collection-card__image{transform:scale(1.06)}
+ .collection-row .collection-card__live{transition:transform .3s ease,box-shadow .3s ease}
+ .collection-row .collection-card:hover .collection-card__live{transform:translateY(-2px);box-shadow:0 12px 24px rgba(201,168,106,.38)}
+ html[data-theme="dark"] .collection-row .collection-card:hover{box-shadow:0 38px 80px rgba(0,0,0,.62),0 14px 32px rgba(56,189,248,.22)!important;border-color:rgba(125,211,252,.55)!important}
+}
+@media (max-width:991.98px),(hover:none),(pointer:coarse){
+ .collection-row .collection-card,.collection-row .collection-card__image,.collection-row .collection-card__live{animation:none!important;transition:none!important;transform:none!important;will-change:auto!important}
+ .collection-row .collection-card.reveal{opacity:1!important}
+ .collection-row .collection-card::after{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+ .collection-row .collection-card,.collection-row .collection-card__image,.collection-row .collection-card__live{animation:none!important;transition:none!important;transform:none!important}
+ .collection-row .collection-card::after{display:none!important}
+}
+</style>
 </head>
 <body>
 <header>
@@ -435,6 +459,29 @@ app = FastAPI()
   btn.addEventListener('click',function(){
     apply(document.documentElement.dataset.theme==='dark'?'light':'dark');
   });
+})();
+</script>
+<script>
+(function(){
+ if(!matchMedia('(min-width: 992px) and (hover: hover) and (pointer: fine)').matches)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.querySelectorAll('.collection-row .collection-card').forEach(function(card){
+  var frame=0;
+  card.addEventListener('pointermove',function(e){
+   if(frame)return;
+   frame=requestAnimationFrame(function(){
+    var r=card.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.setProperty('--tilt-y',(x*7).toFixed(2)+'deg');
+    card.style.setProperty('--tilt-x',(-y*7).toFixed(2)+'deg');
+    frame=0;
+   });
+  },{passive:true});
+  card.addEventListener('pointerleave',function(){
+   if(frame)cancelAnimationFrame(frame);frame=0;
+   card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg');
+  });
+ });
 })();
 </script>
 </body>
