@@ -8,6 +8,7 @@
 <meta name="author" content="Wilmer Prada">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#f4f8ff">
+<script>(function(){try{var t=localStorage.getItem('python-code-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="canonical" href="https://wilmerprada.github.io/">
 <link rel="alternate" hreflang="en" href="https://wilmerprada.github.io/">
 <link rel="alternate" hreflang="es" href="https://wilmerprada.github.io/">
@@ -126,6 +127,57 @@ body{overflow-x:hidden}
 @keyframes navDrop{from{transform:translateY(-8px)}to{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.custom-nav.nav-scrolled{animation:none}.custom-nav .navbar-brand img,.custom-nav .nav-link,.custom-nav .nav-link::after{transition:none}.custom-nav .nav-link:hover{transform:none}}
 </style>
+<style id="theme-toggle-dark">
+.theme-toggle{border:1px solid #cbd9ef;background:#fff;color:#071a3d;font-weight:800;border-radius:999px;padding:.38rem .85rem;white-space:nowrap;transition:background .35s ease,color .35s ease,border-color .35s ease,transform .3s ease}
+.theme-toggle:hover,.theme-toggle:focus-visible{border-color:#ffc928;transform:translateY(-2px)}
+.custom-nav.nav-scrolled .theme-toggle{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.custom-nav.nav-scrolled .theme-toggle:hover,.custom-nav.nav-scrolled .theme-toggle:focus-visible{border-color:#ffc928;color:#ffc928}
+body,.section,.section-alt,.skill-card,.project-card,.stat,.collection-card,.float-card,.calc-card,.code-window,.tech-row span,.availability,footer{transition:background .4s ease,color .4s ease,border-color .4s ease}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#050d1f;color:#dbeafe}
+html[data-theme="dark"] .custom-nav{background:linear-gradient(135deg,rgba(7,26,61,.97),rgba(4,12,30,.97))!important;box-shadow:0 18px 45px rgba(0,0,0,.5);border-bottom-color:rgba(255,201,40,.45)}
+html[data-theme="dark"] .custom-nav .navbar-brand{color:#fff!important}
+html[data-theme="dark"] .custom-nav .accent{color:#ffc928}
+html[data-theme="dark"] .custom-nav .nav-link{color:rgba(255,255,255,.92)!important}
+html[data-theme="dark"] .custom-nav .nav-link:hover,html[data-theme="dark"] .custom-nav .nav-link:focus-visible{color:#ffc928!important}
+html[data-theme="dark"] .lang-switch .btn,html[data-theme="dark"] .theme-toggle{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+html[data-theme="dark"] .lang-switch .btn:hover,html[data-theme="dark"] .theme-toggle:hover{border-color:#ffc928;color:#ffc928}
+html[data-theme="dark"] .lang-switch .btn.active{background:#ffc928;color:#071a3d;border-color:#ffc928}
+html[data-theme="dark"] .custom-nav .navbar-toggler{border-color:rgba(255,255,255,.5)}
+html[data-theme="dark"] .custom-nav .navbar-toggler-icon{filter:invert(1) brightness(2)}
+html[data-theme="dark"] .calculator-float{background:linear-gradient(135deg,#ffc928,#ffb703)!important;color:#071a3d!important}
+html[data-theme="dark"] .hero{background:radial-gradient(55% 70% at 92% 0%,rgba(7,95,224,.5),transparent 62%),radial-gradient(38% 55% at 100% 72%,rgba(255,201,40,.28),transparent 65%),radial-gradient(45% 60% at 62% 105%,rgba(56,189,248,.3),transparent 65%),linear-gradient(180deg,#071a3d,#050d1f 70%)}
+html[data-theme="dark"] .hero::before{background:radial-gradient(60% 100% at 20% 100%,rgba(7,95,224,.45),transparent 70%),radial-gradient(55% 100% at 85% 100%,rgba(255,201,40,.22),transparent 70%)}
+html[data-theme="dark"] .hero h1{color:#fff}
+html[data-theme="dark"] .hero h1 .python,html[data-theme="dark"] .hero h1 .code-word{color:#38bdf8}
+html[data-theme="dark"] .hero .lead{color:#cbd5e1!important}
+html[data-theme="dark"] .availability{background:#0b1b36;border-color:rgba(147,197,253,.35);color:#e2e8f0}
+html[data-theme="dark"] .btn-hero-calc{background:#0b1b36;color:#fff!important;border-color:rgba(147,197,253,.5)}
+html[data-theme="dark"] .identity-chip{color:#94a3b8}
+html[data-theme="dark"] .identity-chip strong{color:#fff}
+html[data-theme="dark"] .code-window{background:#0b1b36;border-color:rgba(147,197,253,.3)}
+html[data-theme="dark"] .code-window pre{color:#dbeafe}
+html[data-theme="dark"] .code-window .com{color:#94a3b8}
+html[data-theme="dark"] .float-card{background:rgba(11,27,54,.96);border-color:rgba(147,197,253,.3);color:#fff}
+html[data-theme="dark"] .float-card small{color:#94a3b8}
+html[data-theme="dark"] .calc-card{background:#0b1b36;border-color:rgba(147,197,253,.3);color:#fff}
+html[data-theme="dark"] .calc-card:hover{color:#fff}
+html[data-theme="dark"] .calc-keys span{background:#13294d;color:#dbeafe}
+html[data-theme="dark"] .tech-row span{background:#0b1b36;border-color:rgba(147,197,253,.3);color:#dbeafe}
+html[data-theme="dark"] .section{background:#050d1f!important}
+html[data-theme="dark"] .section-alt{background:linear-gradient(180deg,#071a3d,#050d1f)!important}
+html[data-theme="dark"] .section-title,html[data-theme="dark"] .section h2,html[data-theme="dark"] .section h3{color:#fff!important}
+html[data-theme="dark"] .section-kicker{color:#38bdf8!important}
+html[data-theme="dark"] .skill-card,html[data-theme="dark"] .project-card,html[data-theme="dark"] .stat,html[data-theme="dark"] .collection-card{background:#0b1b36!important;border-color:rgba(147,197,253,.28)!important;color:#dbeafe!important;box-shadow:0 20px 48px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] .collection-card h3{color:#fff}
+html[data-theme="dark"] .collection-card p:not(.collection-card__type){color:#b6c6de}
+html[data-theme="dark"] #about .stat strong{color:#fff}
+html[data-theme="dark"] #about .stat span{color:#b6c6de}
+html[data-theme="dark"] .btn-outline-dark{color:#fff;border-color:rgba(255,255,255,.6)}
+html[data-theme="dark"] .btn-outline-dark:hover{background:#ffc928;color:#071a3d;border-color:#ffc928}
+html[data-theme="dark"] footer{background:#040a18;color:#94a3b8;border-top-color:rgba(147,197,253,.25)}
+@media(prefers-reduced-motion:reduce){.theme-toggle,body,.section,.skill-card,.project-card,.stat,.collection-card{transition:none}.theme-toggle:hover{transform:none}}
+</style>
 </head>
 <body>
 <header>
@@ -140,6 +192,7 @@ body{overflow-x:hidden}
 <li class="nav-item"><a class="nav-link" href="#projects" data-en="Featured Projects" data-es="Proyectos destacados">Featured Projects</a></li>
 <li class="nav-item"><a class="nav-link" href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
 <li class="nav-item ms-lg-3"><div class="btn-group lang-switch" role="group" aria-label="Language / Idioma"><button type="button" class="btn btn-sm" data-lang="en">EN</button><button type="button" class="btn btn-sm" data-lang="es">ES</button></div></li>
+<li class="nav-item ms-lg-2"><button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Dark mode / Modo oscuro"><span data-en="🌙 Dark" data-es="🌙 Oscuro">🌙 Dark</span></button></li>
 </ul>
 </div>
 <a class="btn btn-warning fw-bold calculator-float" href="https://wilmerprada.github.io/proyectos-web/2027-01-01-web-quote-calculator/?v=20270101-placeholder"><span data-en="🧮 Calculadora" data-es="🧮 Calculadora">🧮 Calculadora</span></a>
@@ -266,6 +319,27 @@ app = FastAPI()
   function update(){nav.classList.toggle('nav-scrolled',window.scrollY>40);ticking=false}
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
   update();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');if(!btn)return;
+  var label=btn.querySelector('span');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function apply(theme){
+    document.documentElement.dataset.theme=theme;
+    var dark=theme==='dark';
+    btn.setAttribute('aria-pressed',dark?'true':'false');
+    label.dataset.en=dark?'☀️ Light':'🌙 Dark';
+    label.dataset.es=dark?'☀️ Claro':'🌙 Oscuro';
+    label.textContent=(document.documentElement.lang||'en').indexOf('es')===0?label.dataset.es:label.dataset.en;
+    if(meta)meta.setAttribute('content',dark?'#050d1f':'#f4f8ff');
+    try{localStorage.setItem('python-code-theme',theme)}catch(e){}
+  }
+  apply(document.documentElement.dataset.theme==='dark'?'dark':'light');
+  btn.addEventListener('click',function(){
+    apply(document.documentElement.dataset.theme==='dark'?'light':'dark');
+  });
 })();
 </script>
 </body>
