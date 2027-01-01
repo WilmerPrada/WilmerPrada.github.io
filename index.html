@@ -40,6 +40,18 @@
 .collection-card__code{border:1px solid #101827;color:#101827}
 @media(max-width:767.98px){.collection-row{grid-template-columns:1fr}.collection-card__body{padding:1.25rem}}
 @media(prefers-reduced-motion:reduce){.collection-card{transition:none}.collection-card:hover{transform:none}}
+
+/* Floating calculator button: detached from the side edge */
+.calculator-float{flex:0 0 auto;margin-left:1rem;margin-right:clamp(.35rem,1.5vw,1.25rem);padding:.55rem 1.15rem;border:0;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.42),0 3px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45);transform:translateY(-1px);transition:transform .2s ease,box-shadow .2s ease;white-space:nowrap}
+.calculator-float:hover,.calculator-float:focus-visible{transform:translateY(-3px);box-shadow:0 16px 32px rgba(0,0,0,.48),0 5px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.5)}
+@media(max-width:991.98px){
+  .custom-nav .container{flex-wrap:wrap}
+  .calculator-float{order:2;margin-left:auto;margin-right:.65rem;padding:.48rem .95rem}
+  .custom-nav .navbar-toggler{order:3;margin-left:0}
+  .custom-nav .navbar-collapse{order:4}
+}
+@media(max-width:420px){.calculator-float{margin-right:.5rem;padding:.42rem .75rem;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.calculator-float{transition:none}.calculator-float:hover{transform:translateY(-1px)}}
 </style>
 </head>
 <body>
@@ -57,8 +69,9 @@
 <li class="nav-item ms-lg-3"><div class="btn-group lang-switch" role="group" aria-label="Language / Idioma"><button type="button" class="btn btn-sm" data-lang="en">EN</button><button type="button" class="btn btn-sm" data-lang="es">ES</button></div></li>
 </ul>
 </div>
+<a class="btn btn-warning fw-bold calculator-float" href="https://wilmerprada.github.io/proyectos-web/2027-01-01-web-quote-calculator/?v=20270101-placeholder"><span data-en="🧮 Calculadora" data-es="🧮 Calculadora">🧮 Calculadora</span></a>
 </div>
-<a class="btn btn-warning fw-bold ms-lg-3" href="https://wilmerprada.github.io/proyectos-web/2027-01-01-web-quote-calculator/?v=20270101-placeholder"><span data-en="🧮 Calculadora" data-es="🧮 Calculadora">🧮 Calculadora</span></a></nav>
+</nav>
 </header>
 <main id="top">
 <section class="hero">
