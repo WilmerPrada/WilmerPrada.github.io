@@ -1,7 +1,7 @@
 (function () {
   var titles = {
-    en: 'Wilmer Prada — Python Developer | Backend & Full Stack',
-    es: 'Wilmer Prada — Desarrollador Python | Backend y Full Stack'
+    en: document.documentElement.dataset.titleEn || 'Wilmer Prada — Python Developer | Backend & Full Stack',
+    es: document.documentElement.dataset.titleEs || 'Wilmer Prada — Desarrollador Python | Backend y Full Stack'
   };
   function setLanguage(lang) {
     if (lang !== 'es') lang = 'en';
