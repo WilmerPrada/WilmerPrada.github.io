@@ -330,6 +330,14 @@ html[data-theme="dark"] .approved-list li{border-color:rgba(147,197,253,.25)}
 @media(prefers-reduced-motion:reduce){.testimonial-card,.contact-option{transition:none}}
 </style>
 <style id="cta-contrast-fix">.contact-section h2{color:#fff!important}</style>
+<style id="testimonial-carousel">
+.testimonial-carousel{position:relative}.testimonial-viewport{overflow:hidden;padding:.5rem .25rem 1.25rem;margin:-.5rem -.25rem -.5rem}.testimonial-track{display:flex;transition:transform .65s cubic-bezier(.22,1,.36,1);will-change:transform}.testimonial-slide{flex:0 0 100%;padding:0 .75rem;box-sizing:border-box}.testimonial-slide .testimonial-card{height:100%}
+@media(min-width:768px){.testimonial-slide{flex-basis:50%}}@media(min-width:992px){.testimonial-slide{flex-basis:33.333%}}
+.testimonial-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.5rem}.testimonial-btn{width:46px;height:46px;border-radius:50%;border:1px solid #c9dcf5;background:#fff;color:#071a3d;font-size:1.15rem;display:grid;place-items:center;box-shadow:0 10px 26px rgba(7,26,61,.12);cursor:pointer}.testimonial-btn:hover{background:#075fe0;color:#fff}.testimonial-btn:focus-visible,.testimonial-dot:focus-visible{outline:3px solid #ffc928;outline-offset:3px}.testimonial-dots{display:flex;gap:.5rem}.testimonial-dot{width:11px;height:11px;border-radius:999px;border:0;padding:0;background:#b9cbe4;cursor:pointer;transition:width .3s ease,background .3s ease}.testimonial-dot.is-active{width:30px;background:#075fe0}
+html[data-theme="dark"] .testimonial-btn{background:#0b1b36;border-color:rgba(147,197,253,.35);color:#fff}html[data-theme="dark"] .testimonial-dot{background:#33517d}html[data-theme="dark"] .testimonial-dot.is-active{background:#ffc928}
+@media(max-width:991.98px){.testimonial-track{transition:none}.testimonial-dot{transition:none}}
+@media(prefers-reduced-motion:reduce){.testimonial-track,.testimonial-dot{transition:none}}
+</style>
 </head>
 <body>
 <header>
@@ -442,14 +450,17 @@ app = FastAPI()
 <p class="section-kicker" data-en="Real feedback" data-es="Opiniones reales">Real feedback</p>
 <h2 class="section-title" data-en="Verified reviews of my code" data-es="Opiniones verificadas de mi código">Verified reviews of my code</h2>
 <p class="mb-4" style="max-width:46rem" data-en="No invented clients: these are verbatim quotes from public pull-request reviews on GitHub, each linked to its source." data-es="Sin clientes inventados: son citas textuales de revisiones públicas de pull requests en GitHub, cada una enlazada a su fuente.">No invented clients: these are verbatim quotes from public pull-request reviews on GitHub, each linked to its source.</p>
-<div class="row g-4">
-<div class="col-md-6 col-lg-4"><article class="testimonial-card"><div class="quote-mark">&ldquo;</div><blockquote>Thanks for addressing all four review items so cleanly!</blockquote><p class="who">@nishanroy561</p><p class="where" data-en="Project owner · Anvil — approved and merged" data-es="Propietario del proyecto · Anvil — aprobado y fusionado">Project owner · Anvil — approved and merged</p><a href="https://github.com/nishanroy561/Anvil/pull/108#pullrequestreview-6577801206" target="_blank" rel="noopener"><span data-en="View source on GitHub" data-es="Ver fuente en GitHub">View source on GitHub</span> <i class="bi bi-arrow-up-right"></i></a></article></div>
-<div class="col-md-6 col-lg-4"><article class="testimonial-card"><div class="quote-mark">&ldquo;</div><blockquote>Clean, helpful Linux/macOS Quick Start notes.</blockquote><p class="who">@lilbordyyy</p><p class="where" data-en="Project owner · Local-PDF-RAG — approved and merged" data-es="Propietario del proyecto · Local-PDF-RAG — aprobado y fusionado">Project owner · Local-PDF-RAG — approved and merged</p><a href="https://github.com/lilbordyyy/Local-PDF-RAG/pull/109#pullrequestreview-6576720847" target="_blank" rel="noopener"><span data-en="View source on GitHub" data-es="Ver fuente en GitHub">View source on GitHub</span> <i class="bi bi-arrow-up-right"></i></a></article></div>
-<div class="col-md-6 col-lg-4"><article class="testimonial-card"><div class="quote-mark"><i class="bi bi-patch-check-fill"></i></div><p class="who" data-en="Approved &amp; merged in open source" data-es="Aprobado y fusionado en código abierto">Approved &amp; merged in open source</p><ul class="approved-list">
-<li><a href="https://github.com/Leaflet/Leaflet.markercluster/pull/1132" target="_blank" rel="noopener">Leaflet.markercluster</a> <span class="where" data-en="approved by @mourner" data-es="aprobado por @mourner">approved by @mourner</span></li>
-<li><a href="https://github.com/kivy/python-for-android/pull/3435" target="_blank" rel="noopener">Kivy python-for-android</a> <span class="where" data-en="approved by @T-Dynamos" data-es="aprobado por @T-Dynamos">approved by @T-Dynamos</span></li>
-<li><a href="https://github.com/chartjs/chartjs-plugin-annotation/pull/1021" target="_blank" rel="noopener">Chart.js annotation plugin</a> <span class="where" data-en="approved by @stockiNail" data-es="aprobado por @stockiNail">approved by @stockiNail</span></li>
-</ul><p class="where" data-en="Every item links to the public pull request." data-es="Cada elemento enlaza al pull request público.">Every item links to the public pull request.</p></article></div>
+<!-- Testimonials carousel: add a new .testimonial-slide here and it updates automatically (dots/autoplay recalculate). -->
+<div class="testimonial-carousel" id="testimonialCarousel" aria-roledescription="carousel" aria-label="Verified reviews">
+<div class="testimonial-viewport"><div class="testimonial-track">
+<div class="testimonial-slide"><article class="testimonial-card"><div class="quote-mark">&ldquo;</div><blockquote>Thanks for addressing all four review items so cleanly!</blockquote><p class="who">@nishanroy561</p><p class="where" data-en="Project owner · Anvil — approved and merged" data-es="Propietario del proyecto · Anvil — aprobado y fusionado">Project owner · Anvil — approved and merged</p><a href="https://github.com/nishanroy561/Anvil/pull/108#pullrequestreview-6577801206" target="_blank" rel="noopener"><span data-en="View source on GitHub" data-es="Ver fuente en GitHub">View source on GitHub</span> <i class="bi bi-arrow-up-right"></i></a></article></div>
+<div class="testimonial-slide"><article class="testimonial-card"><div class="quote-mark">&ldquo;</div><blockquote>Clean, helpful Linux/macOS Quick Start notes.</blockquote><p class="who">@lilbordyyy</p><p class="where" data-en="Project owner · Local-PDF-RAG — approved and merged" data-es="Propietario del proyecto · Local-PDF-RAG — aprobado y fusionado">Project owner · Local-PDF-RAG — approved and merged</p><a href="https://github.com/lilbordyyy/Local-PDF-RAG/pull/109#pullrequestreview-6576720847" target="_blank" rel="noopener"><span data-en="View source on GitHub" data-es="Ver fuente en GitHub">View source on GitHub</span> <i class="bi bi-arrow-up-right"></i></a></article></div>
+<div class="testimonial-slide"><article class="testimonial-card"><div class="quote-mark"><i class="bi bi-patch-check-fill"></i></div><p class="who">OWASP Web Security Testing Guide</p><p class="where" data-en="Approved and merged in open source" data-es="Aprobado y fusionado en código abierto">Approved and merged in open source</p><a href="https://github.com/OWASP/wstg/pull/1950" target="_blank" rel="noopener"><span data-en="View source on GitHub" data-es="Ver fuente en GitHub">View source on GitHub</span> <i class="bi bi-arrow-up-right"></i></a></article></div>
+<div class="testimonial-slide"><article class="testimonial-card"><div class="quote-mark"><i class="bi bi-patch-check-fill"></i></div><p class="who">Leaflet.markercluster</p><p class="where" data-en="Approved by @mourner and merged" data-es="Aprobado por @mourner y fusionado">Approved by @mourner and merged</p><a href="https://github.com/Leaflet/Leaflet.markercluster/pull/1132" target="_blank" rel="noopener"><span data-en="View source on GitHub" data-es="Ver fuente en GitHub">View source on GitHub</span> <i class="bi bi-arrow-up-right"></i></a></article></div>
+<div class="testimonial-slide"><article class="testimonial-card"><div class="quote-mark"><i class="bi bi-patch-check-fill"></i></div><p class="who">Kivy python-for-android</p><p class="where" data-en="Approved by @T-Dynamos and merged" data-es="Aprobado por @T-Dynamos y fusionado">Approved by @T-Dynamos and merged</p><a href="https://github.com/kivy/python-for-android/pull/3435" target="_blank" rel="noopener"><span data-en="View source on GitHub" data-es="Ver fuente en GitHub">View source on GitHub</span> <i class="bi bi-arrow-up-right"></i></a></article></div>
+<div class="testimonial-slide"><article class="testimonial-card"><div class="quote-mark"><i class="bi bi-patch-check-fill"></i></div><p class="who">Chart.js annotation plugin</p><p class="where" data-en="Approved by @stockiNail and merged" data-es="Aprobado por @stockiNail y fusionado">Approved by @stockiNail and merged</p><a href="https://github.com/chartjs/chartjs-plugin-annotation/pull/1021" target="_blank" rel="noopener"><span data-en="View source on GitHub" data-es="Ver fuente en GitHub">View source on GitHub</span> <i class="bi bi-arrow-up-right"></i></a></article></div>
+</div></div>
+<div class="testimonial-controls"><button type="button" class="testimonial-btn" data-carousel-prev aria-label="Previous reviews"><i class="bi bi-chevron-left"></i></button><div class="testimonial-dots" role="tablist" aria-label="Review pages"></div><button type="button" class="testimonial-btn" data-carousel-next aria-label="Next reviews"><i class="bi bi-chevron-right"></i></button></div>
 </div>
 </div>
 </section>
@@ -534,6 +545,35 @@ app = FastAPI()
    card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg');
   });
  });
+})();
+</script>
+<script>
+(function(){
+ var root=document.getElementById('testimonialCarousel');if(!root)return;
+ var track=root.querySelector('.testimonial-track'),slides=[].slice.call(root.querySelectorAll('.testimonial-slide')),dotsBox=root.querySelector('.testimonial-dots');
+ var index=0,timer=null;
+ function perView(){return innerWidth>=992?3:innerWidth>=768?2:1}
+ function maxIndex(){return Math.max(0,slides.length-perView())}
+ function render(){
+  index=Math.min(index,maxIndex());
+  track.style.transform='translateX(-'+(index*(100/perView()))+'%)';
+  dotsBox.innerHTML='';
+  for(var i=0;i<=maxIndex();i++){(function(i){var d=document.createElement('button');d.type='button';d.className='testimonial-dot'+(i===index?' is-active':'');d.setAttribute('aria-label','Go to review page '+(i+1));d.addEventListener('click',function(){index=i;render();restart()});dotsBox.appendChild(d)})(i)}
+ }
+ function next(){index=index>=maxIndex()?0:index+1;render()}
+ function prev(){index=index<=0?maxIndex():index-1;render()}
+ function canAuto(){return matchMedia('(min-width:992px) and (hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&maxIndex()>0}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function restart(){stop();if(canAuto())timer=setInterval(next,4500)}
+ root.querySelector('[data-carousel-next]').addEventListener('click',function(){next();restart()});
+ root.querySelector('[data-carousel-prev]').addEventListener('click',function(){prev();restart()});
+ root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',restart);
+ root.addEventListener('focusin',stop);root.addEventListener('focusout',restart);
+ var startX=null;
+ root.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
+ root.addEventListener('touchend',function(e){if(startX===null)return;var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45){dx<0?next():prev()}startX=null},{passive:true});
+ addEventListener('resize',function(){render();restart()});
+ render();restart();
 })();
 </script>
 </body>
