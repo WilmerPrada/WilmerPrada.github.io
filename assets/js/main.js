@@ -135,3 +135,24 @@
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved !== 'accepted' && saved !== 'rejected') show();
 })();
+
+/* Legal links: always clearly visible in the footer (light and dark) */
+(function () {
+  var style = document.createElement('style');
+  style.textContent = [
+    'footer .legal-footer-links{display:flex!important;flex-wrap:wrap;gap:.6rem;justify-content:center;width:100%;margin-top:.9rem;padding-top:1rem;border-top:1px solid rgba(100,140,200,.35)}',
+    'footer .legal-footer-links a{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;border:2px solid #075fe0;background:#eaf2ff;color:#063a8a!important;font-weight:800;font-size:1rem;text-decoration:underline;text-underline-offset:3px}',
+    'footer .legal-footer-links a:hover,footer .legal-footer-links a:focus{background:#075fe0;color:#fff!important}',
+    'html[data-theme="dark"] footer .legal-footer-links a{background:#0a2452;border-color:#ffc928;color:#ffc928!important}',
+    'html[data-theme="dark"] footer .legal-footer-links a:hover,html[data-theme="dark"] footer .legal-footer-links a:focus{background:#ffc928;color:#071a3d!important}'
+  ].join('');
+  document.head.appendChild(style);
+  var footer = document.querySelector('footer');
+  if (footer && !footer.querySelector('.legal-footer-links')) {
+    var nav = document.createElement('nav');
+    nav.className = 'legal-footer-links';
+    nav.setAttribute('aria-label', 'Legal');
+    nav.innerHTML = '<a href="/legal.html#privacy">Privacy / Privacidad</a><a href="/legal.html#cookies">Cookies</a><a href="/legal.html#copyright">Copyright / Derechos de autor</a>';
+    (footer.querySelector('.container') || footer).appendChild(nav);
+  }
+})();
